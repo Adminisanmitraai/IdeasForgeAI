@@ -133,7 +133,10 @@ function digitalMarketingSection() {
         <div><h3 style="color:inherit">Give buyers a reason to enquire</h3><p>We turn your expertise into case studies, social posts and campaign pages. For an exhibition, that could mean a product preview that invites buyers to book a meeting at your stand.</p></div>
         <div><h3 style="color:inherit">Follow enquiries through to sales</h3><p>We connect campaign links and enquiry forms to your follow-up process. Using the outcomes your sales team records, we report which enquiries became meetings, proposals or won business.</p></div>
       </div>
-      <a class="action" style="background:#374B8C;color:#fff" href="mailto:connect@iconex.in?subject=iCONEX%20Digital%20campaign%20enquiry">Discuss your digital campaign</a>
+      <div style="display:flex;flex-wrap:wrap;gap:.75rem">
+        <a class="action" style="background:#374B8C;color:#fff" href="/events/iconex-digital">Explore iCONEX Digital</a>
+        <a class="action" style="background:#fff;color:#374B8C;border:1px solid #374B8C" href="mailto:connect@iconex.in?subject=iCONEX%20Digital%20campaign%20enquiry">Discuss your digital campaign</a>
+      </div>
     </div>
   </section>`;
 }
