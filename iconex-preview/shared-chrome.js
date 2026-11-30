@@ -8,6 +8,7 @@
     ["iCONEX Create", "/events/iconex-create"],
     ["iCONEX Execute", "/events/iconex-execute"],
     ["iCONEX Digital", "/events/iconex-digital"],
+    ["iCONEX Films", "/events/iconex-films"],
     ["Gallery", "/gallery"],
     ["Career", "/career"],
     ["Contact Us", "/contact"]
@@ -18,6 +19,7 @@
     "/events/iconex-create": ["iCONEX Create | Flagship Conferences, Summits & Forums", "Explore the international conferences, summits and forums originated by iCONEX."],
     "/events/iconex-execute": ["iCONEX Execute | Turnkey Exhibition Stalls, Pavilions & Client Events", "Discover iCONEX exhibition design, pavilion and client event experience."],
     "/events/iconex-digital": ["iCONEX Digital | Digital Media Marketing for Events & Services", "iCONEX Digital helps event organisers, exhibitors and service businesses reach the right audiences and turn interest into registrations, meetings and enquiries."],
+    "/events/iconex-films": ["iCONEX Films | Event & Exhibition Filmmaking", "iCONEX Films creates promotional films, event highlights, exhibitor stories and interview-led videos for exhibitions, conferences and corporate events."],
     "/gallery": ["Event Gallery | iCONEX Exhibitions Private Limited", "Explore iCONEX event photography and gallery albums from international conferences and exhibitions."],
     "/career": ["Career | Join the iCONEX Team", "Explore professional disciplines and career opportunities across the iCONEX events and exhibitions team."],
     "/contact": ["Contact Us | iCONEX Exhibitions Private Limited", "Contact iCONEX about international exhibitions, conferences, event services and business partnerships."]
@@ -48,13 +50,15 @@
   const createIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15h14v4H5zM8 15V7h8v8M12 2v3M6 5l-2-2M18 5l2-2"/></svg>';
   const executeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg>';
   const digitalIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16l4-4 3 3 6-7M15 8h4v4"/></svg>';
+  const filmsIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4M17 9h4m-4 6h4m-11-5 4 2-4 2z"/></svg>';
   function eventLink(name, subtitle, href, icon) {
     return '<li><a class="ix-event-link" href="' + href + '" data-ix-route><span class="ix-event-icon" aria-hidden="true">' + icon + '</span><span class="ix-event-copy"><strong>' + name + '</strong><small>' + subtitle + '</small></span></a></li>';
   }
   const events =
     eventLink("iCONEX Create", "Internal conferences, summits & forums originated by us", "/events/iconex-create", createIcon) +
     eventLink("iCONEX Execute", "Custom exhibition stalls, pavilions & client events built by us", "/events/iconex-execute", executeIcon) +
-    eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon);
+    eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon) +
+    eventLink("iCONEX Films", "Event films, interviews & exhibition highlights", "/events/iconex-films", filmsIcon);
   const chev = '<svg class="ix-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>';
   const menuIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';

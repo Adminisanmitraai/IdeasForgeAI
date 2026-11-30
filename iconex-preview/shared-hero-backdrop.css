@@ -1,6 +1,6 @@
 /* iCONEX hero background parity. One white/navy gradient and the existing
    Homepage watermark artwork on all public heroes; foreground content untouched. */
-:where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero) {
+:where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero,.ixf-hero) {
   position: relative;
   overflow: hidden;
   background-color: #FFFFFF !important;
@@ -12,7 +12,7 @@
   background-repeat: no-repeat,no-repeat !important;
   border-bottom: 1px solid rgba(55,75,140,0.1);
 }
-:where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero) > :where(.hero-content,.ix-mission-content,.ixga-front,.career-hero-inner,.ixa-container,.ixe-wrap,.ixec-container,.ixd-hero-content,.shell) {
+:where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero,.ixf-hero) > :where(.hero-content,.ix-mission-content,.ixga-front,.career-hero-inner,.ixa-container,.ixe-wrap,.ixec-container,.ixd-hero-content,.ixf-hero-content,.shell) {
   position: relative;
   z-index: 10;
 }
@@ -22,7 +22,7 @@
   display:none !important;
 }
 @media (max-width:767px) {
-  :where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero) {
+  :where(#iconex-mission-hero,.ixa-hero,.ixe-create .ixe-hero,.ixec-hero,.career-page .career-hero,.ixga-hero,.inner-hero,.ix-markets-page,.ixd-hero,.ixf-hero) {
     background-position:65% center,65% center !important;
   }
 }
