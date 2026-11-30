@@ -22,3 +22,22 @@
   opacity: 1;
   max-width: 760px;
 }
+
+/* Add to existing gallery styles. Keep the current brand and page chrome. */
+.ixga-main [hidden] { display: none !important; }
+.ixga-card:focus-visible, .ixga-main button:focus-visible { outline: 3px solid #374B8C; outline-offset: 3px; }
+.ixga-album-action { display: inline-block; margin-top: .65rem; font: 700 14px/1.5 Manrope, Arial, sans-serif; }
+.ixga-figure { margin: 0; min-width: 0; }
+.ixga-figure .ixga-photo-tile { width: 100%; display: block; }
+.ixga-figure figcaption { padding: .65rem .15rem; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ixga-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: 1.8rem; gap: .75rem 1.25rem; }
+.ixga-source { margin: 1.5rem 0 0; font-size: .875rem; }
+.ixga-source a { text-decoration: underline; text-underline-offset: .15em; }
+.ixga-view-caption { flex: 0 0 auto; margin: .75rem 4rem 1.15rem; text-align: center; font-size: .9rem; }
+.ixga-lightbox button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 600px) {
+  .ixga-view-caption { margin-inline: 1rem; }
+  .ixga-more { gap: .5rem 1rem; }
+}
+
+.ixga-lightbox a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
