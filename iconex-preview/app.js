@@ -123,24 +123,7 @@ function realEventGallery(){
   '</div></section>';
 }
 
-function digitalMarketingSection() {
-  return `<section id="iconex-digital" class="section" aria-labelledby="ix-digital-title" style="background:#fff;color:#374B8C">
-    <div class="shell">
-      <h2 id="ix-digital-title" style="color:inherit">iCONEX Digital</h2>
-      <p style="max-width:68ch;color:inherit">Digital media marketing for service businesses and exhibitors. We help you reach the people who choose your services, give them a reason to enquire and track what happens when your sales team follows up.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2rem;margin:2rem 0">
-        <div><h3 style="color:inherit">Reach the right buyers</h3><p>We research who chooses your services, what prompts them to look and which questions they ask. That guides your message and where to share it, from search to LinkedIn.</p></div>
-        <div><h3 style="color:inherit">Give buyers a reason to enquire</h3><p>We turn your expertise into case studies, social posts and campaign pages. For an exhibition, that could mean a product preview that invites buyers to book a meeting at your stand.</p></div>
-        <div><h3 style="color:inherit">Follow enquiries through to sales</h3><p>We connect campaign links and enquiry forms to your follow-up process. Using the outcomes your sales team records, we report which enquiries became meetings, proposals or won business.</p></div>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:.75rem">
-        <a class="action" style="background:#374B8C;color:#fff" href="/events/iconex-digital">Explore iCONEX Digital</a>
-        <a class="action" style="background:#fff;color:#374B8C;border:1px solid #374B8C" href="mailto:connect@iconex.in?subject=iCONEX%20Digital%20campaign%20enquiry">Discuss your digital campaign</a>
-      </div>
-    </div>
-  </section>`;
-}
-function home(){return heroSlider() + digitalMarketingSection();}
+function home(){return heroSlider();}
 function about(){return typeof window.iconexAboutPage==='function'?window.iconexAboutPage():'';}
 
 function servicesPage(){return intro('02 / Services','Exhibition services<br><em>from concept to site.</em>','Review the proposed scope of custom stand design, 3D visualisation, exhibition branding, pavilion planning and build coordination.','SERVICES')+'<section class="section services-section"><div class="shell">'+sectionImage('services')+serviceCards()+'<div class="verification">Final approval required for which fabrication, installation and production services ICONEX provides directly or through delivery partners.</div></div></section>'+closing();}
