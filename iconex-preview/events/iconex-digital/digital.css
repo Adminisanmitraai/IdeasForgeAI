@@ -67,6 +67,10 @@
 .ixd-service span { display: inline-grid; place-items: center; width: 2.15rem; height: 2.15rem; margin-bottom: .8rem; border-radius: 50%; background: var(--ixd-tint); font-size: .78rem; font-weight: 800; }
 .ixd-service p, .ixd-audience-grid p { margin-top: .5rem; font-size: .95rem; }
 .ixd-audiences { background: var(--ixd-tint); border-block: 1px solid var(--ixd-line); }
+.ixd-contact-band { background: var(--ixd-navy); color: #fff; }
+.ixd-contact-band .ixd-button { background: transparent; border-color: #fff; color: #fff; }
+.ixd-contact-band .ixd-button:hover { box-shadow: inset 0 0 0 1px #fff; }
+.ixd-contact-band .ixd-button:focus-visible { outline-color: #fff; }
 .ixd-closing { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.3rem 2rem; }
 .ixd-closing > div { flex: 1 1 460px; }
 @media (max-width: 850px) {
