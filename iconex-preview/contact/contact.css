@@ -1,0 +1,90 @@
+/* Match the homepage typography on Contact Us without changing its layout. */
+.contact-page main {
+  --contact-navy: #374B8C;
+  --contact-white: #FFFFFF;
+  --contact-copy: rgba(55,75,140,.85);
+  color: var(--contact-navy);
+  font-family: Manrope, Inter, Arial, sans-serif;
+}
+.contact-page .inner-hero h1 {
+  color: var(--contact-navy);
+  font: 800 clamp(40px, 4.4vw, 64px)/1.13 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.contact-page :is(.inner-hero h1, .contact-layout h2) em {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.contact-page .inner-hero .eyebrow {
+  color: var(--contact-navy);
+  font: 600 12px/1.7 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: .14em;
+}
+.contact-page .inner-hero p {
+  color: var(--contact-navy);
+  font: 400 clamp(17px, 1.35vw, 20px)/1.65 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
+.contact-page .inner-hero .hero-index {
+  color: var(--contact-navy);
+  font: 600 12px/1.5 Manrope, Inter, Arial, sans-serif;
+}
+.contact-page .contact-layout .eyebrow,
+.contact-page .quote-form .form-eyebrow {
+  color: var(--contact-navy);
+  font: 600 clamp(12px, 1vw, 13px)/1.6 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: .15em;
+}
+.contact-page .contact-layout h2 {
+  color: var(--contact-navy);
+  font: 700 clamp(36px, 3.2vw, 44px)/1.15 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.contact-page .contact-layout > div:first-child > p {
+  color: var(--contact-navy);
+  font: 400 clamp(17px, 1.4vw, 18px)/1.6 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
+.contact-page .contact-layout .verification,
+.contact-page .quote-form > p:not(.small-note) {
+  color: var(--contact-copy);
+  font: 400 16px/1.7 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
+.contact-page .contact-layout .verification a { color: var(--contact-navy); }
+.contact-page .quote-form h3 {
+  color: var(--contact-navy);
+  font: 700 24px/1.25 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: -.015em;
+}
+.contact-page .formrow label {
+  color: var(--contact-navy);
+  font: 600 14px/1.5 Manrope, Inter, Arial, sans-serif;
+}
+.contact-page .formrow :is(input, textarea) {
+  color: var(--contact-navy);
+  font: 400 16px/1.5 Manrope, Inter, Arial, sans-serif;
+}
+.contact-page .formrow :is(input, textarea)::placeholder {
+  color: var(--contact-copy);
+  opacity: 1;
+}
+.contact-page .quote-form .action {
+  color: var(--contact-white);
+  font: 600 15px/1.5 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: .01em;
+}
+.contact-page .quote-form > .small-note {
+  color: var(--contact-copy);
+  font: 400 12px/1.55 Manrope, Inter, Arial, sans-serif;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-page .inner-hero h1 { font-size: clamp(40px, 4.7vw, 48px); }
+  .contact-page .inner-hero p { font-size: 18px; }
+}
+@media (max-width: 767px) {
+  .contact-page .inner-hero h1 { font-size: clamp(32px, 8.4vw, 36px); line-height: 1.15; letter-spacing: -.035em; }
+  .contact-page .inner-hero p { font-size: clamp(15px, 4vw, 16px); }
+  .contact-page .quote-form .action { font-size: 14px; }
+}
