@@ -119,7 +119,8 @@ def build():
             old.unlink()
     for row in rows:
         path=root/'events/details'/row['slug']/'index.html'; path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(shell(row['title'],row['description'],detail(row,s)))
+        detail_styles='<link rel="stylesheet" href="/events/details/detail.css?v=20261201-explorer-alignment">\n'
+        path.write_text(shell(row['title'],row['description'],detail(row,s),extra_styles=detail_styles))
     rows.sort(key=lambda x:(x['status']!='Upcoming',-int(x['year']),x['title']))
     explorer=f'''<div class="ixp-wrap ixp-section ixe-explorer">
   <header class="ixe-explorer-intro">
