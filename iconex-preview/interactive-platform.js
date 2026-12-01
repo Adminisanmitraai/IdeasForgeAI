@@ -16,14 +16,6 @@
     }
     return url;
   };
-  const estimate = ({area,rate,other=0,contingency=0}) => {
-    const vals=[area,rate,other,contingency].map(Number);
-    if (!vals.every(Number.isFinite)) throw new Error('Enter valid amounts.');
-    const [a,r,o,c]=vals;
-    if (a<=0||a>10000||r<0||r>100000000||o<0||o>100000000||c<0||c>100) throw new Error('Check the amount and area limits.');
-    const space=a*r, base=space+o, reserve=base*c/100;
-    return {space,other:o,reserve,total:base+reserve};
-  };
   const ROLE = {
     exhibitor:{title:'Exhibitor',body:'Showcase your products or technology. Contact the exhibition team for current stands, sizes and the floor plan.', label:'Open the exhibitor enquiry form',href:'https://aihsse.com/book-a-stand.php'},
     sponsor:{title:'Corporate Sponsor',body:'Compare official branding and engagement options, then tell the team which package interests you.',label:'Open the sponsorship enquiry form',href:'https://aihsse.com/sponsorship-registration.php'},
@@ -68,21 +60,6 @@
       view.addEventListener('popstate',readURL);
       readURL();
     }
-    const budget=doc.querySelector('[data-exhibition-budget]');
-    if (budget) {
-      budget.hidden=false;
-      const output=doc.querySelector('[data-budget-result]');
-      budget.addEventListener('submit',e=>{
-        e.preventDefault();
-        if(!budget.reportValidity())return;
-        const input=Object.fromEntries(new FormData(budget));
-        try {
-          const values=estimate(input);
-          const money=new Intl.NumberFormat('en',{style:'currency',currency:input.currency});
-          output.textContent='Estimated total '+money.format(values.total)+' · Space '+money.format(values.space)+' · Other costs '+money.format(values.other)+' · Contingency '+money.format(values.reserve);
-        } catch(error) { output.textContent=error.message; }
-      });
-    }
     const packages=doc.getElementById('ixp-tier-filter');
     if (packages) {
       packages.hidden=false;
@@ -126,5 +103,5 @@
       });
     }
   }
-  return {mount,matches,filterURL,estimate,ROLE};
+  return {mount,matches,filterURL,ROLE};
 });

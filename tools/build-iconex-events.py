@@ -140,10 +140,4 @@ def build():
 </div>'''
     explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261201-aligned-grid">\n'
     (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-explorer-clear',extra_styles=explorer_styles))
-    tools=f'''<div class="ixp-wrap ixp-section"><h1 id="budget-title">Exhibition budget estimator</h1>
-<section class="ixp-note" id="budget" aria-labelledby="budget-title"><p>Use your own figures. This is a planning estimate, not a price quote, and does not assume taxes or booth availability.</p>
-<form data-exhibition-budget class="ixp-filter-form" hidden><label>Currency<select name="currency"><option>INR</option><option>BHD</option><option>USD</option><option>AED</option></select></label><label>Stand area (m²)<input name="area" type="number" min="0.01" max="10000" step="0.01" required></label><label>Space rate per m²<input name="rate" type="number" min="0" max="100000000" step="0.01" required></label><label>Build, services &amp; logistics<input name="other" type="number" min="0" max="100000000" step="0.01"></label><label>Contingency (%)<input name="contingency" type="number" min="0" max="100" step="0.1"></label><button type="submit" class="ixp-button">Calculate estimate</button></form>
-<output data-budget-result role="status"></output><noscript><p>Enable JavaScript to calculate an estimate.</p></noscript></section>
-<p class="ixp-more">{a('/events/explore/','Discover events','ixp-button ixp-outline')}</p></div>'''
-    (root/'events/tools/index.html').write_text(shell('Exhibition Budget Estimator','Estimate your exhibition budget with your own space, service and logistics costs.',tools))
 if __name__=='__main__': build()

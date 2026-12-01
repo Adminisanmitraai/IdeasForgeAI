@@ -1,7 +1,7 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { estimate,matches,filterURL,ROLE } = require('../iconex-preview/interactive-platform.js');
+const { matches,filterURL,ROLE } = require('../iconex-preview/interactive-platform.js');
 const event={industry:'Environment',country:'Bahrain',year:2027,category:'Conference & exhibition',status:'Upcoming'};
 test('all explorer filters combine, ignore blanks, accept numbers and match case-insensitively',()=>{
   assert.equal(matches(event,{}),true);
@@ -10,14 +10,6 @@ test('all explorer filters combine, ignore blanks, accept numbers and match case
   assert.equal(matches(event,{country:'',year:2026}),false);
   assert.equal(matches(event,{status:'Past'}),false);
   assert.equal(matches({...event,country:''},{country:'India'}),false);
-});
-test('exhibition budget estimates stand, extras and percentage reserve from user input',()=>{
-  assert.deepEqual(estimate({area:'12',rate:'100',other:'300',contingency:'10'}),{space:1200,other:300,reserve:150,total:1650});
-  assert.deepEqual(estimate({area:4,rate:500}),{space:2000,other:0,reserve:0,total:2000});
-  assert.deepEqual(estimate({area:1.5,rate:75,other:'',contingency:''}),{space:112.5,other:0,reserve:0,total:112.5});
-});
-test('invalid amounts or area cannot produce an estimate',()=>{
-  for(const data of [{area:0,rate:12},{area:-1,rate:0},{area:5,rate:-2},{area:1,rate:5,other:'invalid'},{area:1,rate:5,contingency:101},{area:10001,rate:5},{area:1,rate:Infinity}]) assert.throws(()=>estimate(data));
 });
 test('all five participation roles route to their official event forms',()=>{
   assert.deepEqual(Object.keys(ROLE),['exhibitor','sponsor','delegate','partner','visitor']);
