@@ -55,13 +55,14 @@ for country in ['India','Bahrain','Oman']:
     assert f"'{country}'" in (root/'global-markets.js').read_text()
 home=Page(root/'index.html')
 assert len(home.find('h1'))==1
-choice_keys = [x['data-role-choice'] for x in home.find('button') if 'data-role-choice' in x]
-assert choice_keys == ['exhibitor','sponsor','delegate','partner','visitor']
-assert [x['value'] for x in home.find('option')] == choice_keys
+assert not any('data-role-choice' in x for x in home.find('button'))
+assert [x['value'] for x in home.find('option')] == ['exhibitor','sponsor','delegate','partner','visitor']
 assert any(x.get('for')=='ixp-role-select' for x in home.find('label'))
 home_html = (root/'index.html').read_text()
 hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
 home_hero, event_band = hero_and_event.split('<div class="ix-home-event-band">', 1)
+assert 'Compare sponsorship and estimate your exhibition budget' not in event_band
+assert 'Enquiry and registration information is submitted on the official event website.' not in event_band
 assert home_hero.rstrip().endswith('</section>')
 assert '<img ' not in home_hero and 'data-photo-reel' not in home_hero
 assert 'Register Your Interest' not in home_hero
