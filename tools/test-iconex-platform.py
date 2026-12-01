@@ -56,11 +56,15 @@ for country in ['India','Bahrain','Oman']:
 home=Page(root/'index.html')
 assert len(home.find('h1'))==1
 assert len([x for x in home.find('button') if 'data-role-choice' in x])==4
-home_hero = (root/'index.html').read_text().split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
+home_html = (root/'index.html').read_text()
+hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
+home_hero, event_band = hero_and_event.split('<div class="ix-home-event-band">', 1)
+assert home_hero.rstrip().endswith('</section>')
 assert '<img ' not in home_hero and 'data-photo-reel' not in home_hero
-assert home_hero.index('class="ix-home-event-grid"') < home_hero.index('id="participate"') < home_hero.index('data-event-card')
+assert 'id="participate"' not in home_hero and 'data-event-card' not in home_hero
+assert event_band.index('class="ix-home-event-grid"') < event_band.index('id="participate"') < event_band.index('data-event-card')
 assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
-assert all(x in home_hero for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Explore Event','20–22 April 2027','Gulf Convention Centre'])
+assert all(x in event_band for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Explore Event','20–22 April 2027','Gulf Convention Centre'])
 assert all(available(x['href']) for x in home.find('a') if x.get('href','').startswith('/events/'))
 assert all(available(x['src']) for x in home.find('img'))
 print(f'Checked {len(pages)} pages, {len(event_cards)} event cards and {sum(len(a["photos"]) for a in albums)} gallery photographs.')
