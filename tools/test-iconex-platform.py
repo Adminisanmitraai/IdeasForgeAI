@@ -72,6 +72,10 @@ assert event_band.index('class="ix-home-event-grid"') < event_band.index('data-e
 assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
 assert all(x in event_band for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Watch teaser','20–22 April 2027','Gulf Convention Centre'])
 card = event_band.split('</aside>', 1)[0]
+assert 'class="ix-feature-home-image"' in card and 'View event details' in card
+internal, = [x for x in home.find('a') if 'ix-feature-internal-details' in x.get('class','')]
+assert internal['href']=='/events/details/ai-hsse-2027/'
+
 assert '>Explore Event</a>' not in card
 upcoming = json.loads((root/'content/platform.json').read_text())['upcoming']
 teaser, = [v for v in home.find('a') if 'data-event-teaser' in v]

@@ -74,6 +74,20 @@
 }
 .ix-home-event-grid .ix-home-card-ctas :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
 .ix-home-event-grid .ix-feature-details { align-self: flex-start; margin-top: 0; }
+.ix-home-event-grid .ix-feature-home-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 14px;
+  border-radius: 8px;
+}
+.ix-home-event-grid .ix-feature .ix-home-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+.ix-home-event-grid .ix-feature .ix-feature-internal-details { font-weight: 700; }
 
 @media (min-width: 768px) {
   .ix-home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -52,16 +52,23 @@ def section(event, home=False):
     action_class = 'ix-feature-actions ix-home-card-ctas' if home else 'ix-feature-actions'
     footer_open = '<div class="ix-home-card-meta">\n' if home else ''
     footer_close = '\n</div>' if home else ''
+    # Homepage banner is a still from the official teaser, not an event attendance photo.
+    home_image = ('  <img class="ix-feature-home-image" src="/assets/ai-hsse-home-feature.webp" '
+                  'alt="AI presentation scene from the official AI-HSSE teaser" width="960" height="250" '
+                  'loading="lazy" decoding="async">\n') if home else ''
+    detail_path = escape(f'/events/details/{upcoming["slug"]}/', quote=True)
+    internal_details = (f'  <a class="ix-feature-details ix-feature-internal-details" href="{detail_path}" '
+                        f'aria-label="View {name} event details">View event details <span aria-hidden="true">→</span></a>\n') if home else ''
     return f'''<!-- featured-event:start -->
 <aside class="ix-feature" aria-labelledby="featured-event" data-event-card>
 {main_open}  <p class="ix-feature-kicker">Featured upcoming event</p>
   <h2 id="featured-event">{name}</h2>
   <p{description_attr}>{escape(event["description"])}</p>
-  <p class="ix-feature-date">{when}</p>
+{home_image}  <p class="ix-feature-date">{when}</p>
 {main_close}  <div class="{action_class}" aria-label="Participate in {name}">
 {links}
   </div>
-{footer_open}  <a class="ix-feature-details" href="{escape(event["source"], quote=True)}">Visit the official event website ↗</a>{footer_close}
+{footer_open}{internal_details}  <a class="ix-feature-details" href="{escape(event["source"], quote=True)}">Visit the official event website ↗</a>{footer_close}
 </aside>{video_dialog}
 <!-- featured-event:end -->'''
 
