@@ -97,7 +97,7 @@ def detail(row,settings):
             if resources.get(k)
         ]
         if row['slug']==settings['upcoming']['slug']:
-            resource_links.append(a('/events/tools/#sponsorship','Compare sponsorship packages','ixp-button ixp-outline'))
+            resource_links.append(a(settings['sponsor_source'],'Official sponsorship packages','ixp-button ixp-outline'))
         if resource_links:
             content+=f'''<section class="ixp-section" aria-labelledby="ixp-event-info"><p class="ixp-kicker">Plan your participation</p><h2 id="ixp-event-info">Event resources</h2><div class="ixp-actions">{''.join(resource_links)}</div></section>'''
         if resources.get('booth'):
@@ -136,18 +136,14 @@ def build():
     <button type="button" class="ixp-button ixp-outline" data-event-clear>Clear filters</button>
   </section>
   <div class="ixp-grid ixe-results" id="ixe-results">{''.join(map(card,rows))}</div>
-  <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}{a('/events/tools/','Explore event planning tools','ixp-button ixp-outline')}</p>
+  <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}{a('/events/tools/','Estimate your exhibition budget','ixp-button ixp-outline')}</p>
 </div>'''
     explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261201-aligned-grid">\n'
     (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-explorer-clear',extra_styles=explorer_styles))
-    data='\n'.join(f'<option value="{e(x["name"])}">{e(x["name"])}</option>' for x in s['sponsorship'])
-    tiers=''.join(f'<article class="ixp-card ixp-body" data-package="{e(x["name"])}"><h3>{e(x["name"])}</h3><p>Approx. exhibition space <strong>{e(x["space"])}</strong></p><p>Conference registrations <strong>{int(x["passes"])}</strong></p><p>VIP invitations <strong>{int(x["vip"])}</strong></p></article>' for x in s['sponsorship'])
-    tools=f'''<div class="ixp-wrap ixp-section"><p class="ixp-kicker">Plan your participation</p><h1>Event planning tools</h1><p class="ixp-intro">Compare published AI-HSSE sponsorship benefits or model your own exhibition budget.</p>
-<section class="ixp-section" id="sponsorship"><h2>AI-HSSE 2027 sponsorship explorer</h2><p>Benefits are based on the official sponsorship information. Pricing and availability are confirmed by the organisers.</p>
-<form id="ixp-tier-filter" class="ixp-inline-form" hidden><label>Sponsorship tier<select name="tier"><option value="">Compare all packages</option>{data}</select></label></form><div class="ixp-grid">{tiers}</div><p class="ixp-actions">{a(s['sponsor_enquiry'],'Request sponsorship pricing')}{a(s['sponsor_source'],'Official package details','ixp-button ixp-outline')}</p></section>
-<section class="ixp-note" id="budget"><h2>Exhibition budget estimator</h2><p>Use your own figures. This is a planning estimate, not a price quote, and does not assume taxes or booth availability.</p>
+    tools=f'''<div class="ixp-wrap ixp-section"><h1 id="budget-title">Exhibition budget estimator</h1>
+<section class="ixp-note" id="budget" aria-labelledby="budget-title"><p>Use your own figures. This is a planning estimate, not a price quote, and does not assume taxes or booth availability.</p>
 <form data-exhibition-budget class="ixp-filter-form" hidden><label>Currency<select name="currency"><option>INR</option><option>BHD</option><option>USD</option><option>AED</option></select></label><label>Stand area (m²)<input name="area" type="number" min="0.01" max="10000" step="0.01" required></label><label>Space rate per m²<input name="rate" type="number" min="0" max="100000000" step="0.01" required></label><label>Build, services &amp; logistics<input name="other" type="number" min="0" max="100000000" step="0.01"></label><label>Contingency (%)<input name="contingency" type="number" min="0" max="100" step="0.1"></label><button type="submit" class="ixp-button">Calculate estimate</button></form>
 <output data-budget-result role="status"></output><noscript><p>Enable JavaScript to calculate an estimate.</p></noscript></section>
 <p class="ixp-more">{a('/events/explore/','Discover events','ixp-button ixp-outline')}</p></div>'''
-    (root/'events/tools/index.html').write_text(shell('Event Planning Tools','Compare AI-HSSE sponsorship benefits and estimate your exhibition budget.',tools))
+    (root/'events/tools/index.html').write_text(shell('Exhibition Budget Estimator','Estimate your exhibition budget with your own space, service and logistics costs.',tools))
 if __name__=='__main__': build()

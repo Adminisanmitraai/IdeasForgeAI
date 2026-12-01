@@ -44,6 +44,14 @@ for path in pages:
                 assert available(value),(path,value)
             else:
                 assert not value or value.startswith(('https://','#')),(path,value)
+budget_path = root/'events/tools/index.html'
+budget = Page(budget_path)
+assert 'Exhibition budget estimator' in budget_path.read_text()
+assert any('data-exhibition-budget' in x for x in budget.find('form'))
+assert any('data-budget-result' in x for x in budget.find('output'))
+assert not any(x.get('id') == 'sponsorship' or 'data-package' in x for _, x in budget.tags)
+for page in (*pages, root/'contact/index.html', root/'events/all-events/index.html', root/'events/upcoming-events/index.html'):
+    assert '/events/tools/#sponsorship' not in page.read_text(), page
 event_cards=[x for x in Page(explore).find('article') if x.get('data-status')]
 assert len(event_cards)==len(pages)-2
 assert any(x['data-status']=='Upcoming' for x in event_cards) and any(x['data-status']=='Past' for x in event_cards)
