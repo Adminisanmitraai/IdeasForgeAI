@@ -1,0 +1,61 @@
+"""Generated pages and existing content regression checks before publication."""
+from html.parser import HTMLParser
+from pathlib import Path
+from subprocess import check_output
+from urllib.parse import urlsplit
+import json
+
+repo = Path(__file__).resolve().parents[1]
+root = repo / 'iconex-preview'
+tracked = set(check_output(['git','ls-files'], cwd=repo, text=True).splitlines())
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.tags = []
+        self.feed(path.read_text())
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+    def find(self, tag):
+        return [attrs for name,attrs in self.tags if name==tag]
+
+def available(url):
+    name=urlsplit(url).path.lstrip('/')
+    if not name:
+        return True
+    for candidate in (name.rstrip('/'),name.rstrip('/')+'/index.html'):
+        if (root/candidate).is_file() or 'iconex-preview/'+candidate in tracked:
+            return True
+    return False
+
+explore = root/'events/explore/index.html'
+pages = [explore,root/'events/tools/index.html',*sorted((root/'events/details').glob('*/index.html'))]
+assert len(pages)>=11
+for path in pages:
+    page=Page(path)
+    ids=[attrs['id'] for _,attrs in page.tags if 'id' in attrs]
+    assert len(ids)==len(set(ids)),path
+    assert len(page.find('h1'))==1,path
+    assert any(x.get('name')=='robots' and x['content']=='noindex,nofollow' for x in page.find('meta')),path
+    for tag,attr in [('a','href'),('link','href'),('img','src'),('script','src')]:
+        for attrs in page.find(tag):
+            value=attrs.get(attr,'')
+            if value.startswith('/'):
+                assert available(value),(path,value)
+            else:
+                assert not value or value.startswith(('https://','#')),(path,value)
+event_cards=[x for x in Page(explore).find('article') if x.get('data-status')]
+assert len(event_cards)==len(pages)-2
+assert any(x['data-status']=='Upcoming' for x in event_cards) and any(x['data-status']=='Past' for x in event_cards)
+archive=(root/'gallery/gallery-albums.js').read_text()
+albums=json.loads(archive.split('window.iCONEXGalleryAlbums = ',1)[1].strip().removesuffix(';'))
+assert len(albums)>=8 and sum(len(a['photos']) for a in albums)>=283
+for country in ['India','Bahrain','Oman']:
+    assert any(x['data-country']==country for x in event_cards)
+    assert f"'{country}'" in (root/'global-markets.js').read_text()
+home=Page(root/'index.html')
+assert len(home.find('h1'))==1
+assert len([x for x in home.find('button') if 'data-role-choice' in x])==4
+assert len([x for x in home.find('figure') if 'data-reel-frame' in x])==3
+assert all(available(x['src']) for x in home.find('img'))
+print(f'Checked {len(pages)} pages, {len(event_cards)} event cards and {sum(len(a["photos"]) for a in albums)} gallery photographs.')

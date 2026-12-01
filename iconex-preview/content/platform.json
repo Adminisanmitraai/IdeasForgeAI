@@ -1,0 +1,75 @@
+{
+  "upcoming": {
+    "slug": "ai-hsse-2027",
+    "status": "Upcoming",
+    "year": 2027,
+    "country": "Bahrain",
+    "industry": "Health, safety and environment",
+    "category": "Conference & exhibition",
+    "image": "/assets/ai-hsse-event.avif",
+    "width": 960,
+    "height": 640,
+    "image_caption": "AI-HSSE 2027 event image.",
+    "description": "An international conference and exhibition on how artificial intelligence can support health, safety, security and environmental operations.",
+    "resources": {
+      "brochure": "https://aihsse.com/pdf/Event_brochure_AI-HSSE_2027.pdf",
+      "programme": "https://aihsse.com/conference.php",
+      "teaser": "https://aihsse.com/images/video/AI-HSSE-LAUNCH-TEASER.mp4",
+      "booth": "https://aihsse.com/book-a-stand.php",
+      "profiles": [
+        {
+          "name": "H.E. Dr. Mohamed bin Mubarak Bin Daina",
+          "role": "Listed in the presence of",
+          "designation": "Minister of Oil & Environment and Special Envoy for Climate Affairs, Kingdom of Bahrain",
+          "bio": "The official event website identifies Dr. Bin Daina as Bahrain’s Minister of Oil & Environment and Special Envoy for Climate Affairs. No individual session is published in this profile.",
+          "image": "https://aihsse.com/images/webp/hssse_petron_bin_daina.webp",
+          "source": "https://aihsse.com/"
+        },
+        {
+          "name": "Dr. Mustafa Al Sayed",
+          "role": "Conference & Advisory Committee Chair",
+          "designation": "Chairman, Bahrain Health & Safety Society",
+          "bio": "Dr. Al Sayed is named Conference & Advisory Committee Chair on the official event website, which identifies him as Chairman of the Bahrain Health & Safety Society.",
+          "image": "https://aihsse.com/images/webp/mustfa_aihsse.webp",
+          "source": "https://aihsse.com/committee.php"
+        }
+      ]
+    }
+  },
+  "sponsor_source": "https://aihsse.com/sponsorship-opportunities.php",
+  "sponsor_enquiry": "https://aihsse.com/sponsorship-registration.php",
+  "sponsorship": [
+    {
+      "name": "Exclusive Partner",
+      "space": "6 m × 6 m",
+      "passes": 10,
+      "vip": 5
+    },
+    {
+      "name": "Strategic Partner",
+      "space": "6 m × 5 m",
+      "passes": 8,
+      "vip": 4
+    },
+    {
+      "name": "Platinum Sponsor",
+      "space": "6 m × 4 m",
+      "passes": 6,
+      "vip": 3
+    },
+    {
+      "name": "Gold Sponsor",
+      "space": "4 m × 3 m",
+      "passes": 4,
+      "vip": 2
+    },
+    {
+      "name": "Silver Sponsor",
+      "space": "3 m × 2 m",
+      "passes": 2,
+      "vip": 1
+    }
+  ],
+  "archive_overrides": {},
+  "additional_events": []
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iCONEX Content Studio</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;margin:0 auto;padding:32px 20px 48px;max-width:990px;color:#374b8c;background:white}h1,h2{line-height:1.2}fieldset{border:1px solid #cdd3e4;border-radius:12px;margin:20px 0;padding:18px}form{display:grid;gap:12px}label{display:grid;gap:5px;font-weight:650}select,button,input,textarea{font:inherit;color:inherit;border:1px solid #374b8c;padding:8px;background:white;border-radius:6px;min-height:44px;max-width:100%}textarea{font:14px/1.5 ui-monospace,monospace;width:100%;resize:vertical}button{background:#374b8c;color:white;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}button:focus-visible,:is(select,input,textarea):focus-visible{outline:3px solid #374b8c;outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px}.actions+label{margin-top:12px}code{overflow-wrap:anywhere}output{display:block;margin:12px 0;font-weight:700}button.alt{background:white;color:#374b8c}
+</style>
+<main>
+<h1>iCONEX Content Studio</h1>
+<p>Update events, leadership profiles or gallery albums. This editor works locally. Import a content file, edit a record and export the updated file for review and GitHub publishing.</p>
+<label>Open a content file<input type="file" id="import" accept=".json,.js,application/json,text/javascript"></label>
+<output id="message" role="status">Choose platform.json, featured-event.json, or gallery-albums.js from the project.</output>
+<fieldset id="studio" disabled>
+<legend>Edit content</legend>
+<form id="edit">
+<label>Record <select id="records"></select></label>
+<div class="actions" id="add-actions">
+<button class="alt" type="button" data-add="event">Add an event</button>
+<button class="alt" type="button" data-add="profile">Add a leadership profile</button>
+<button class="alt" type="button" data-add="photo">Add to selected album</button>
+</div>
+<label>Record fields <textarea id="record" rows="18" required spellcheck="false" aria-describedby="record-help"></textarea></label>
+<p id="record-help">Enter approved details only. Omit unverified fields. For a new photo, first add the authorised WebP file under <code>iconex-preview/images/gallery/&lt;album-slug&gt;/</code>.</p>
+<div class="actions"><button type="submit">Save record in draft</button><button id="export" class="alt" type="button">Export updated content file</button></div>
+</form>
+</fieldset>
+<p>After export, run the generators and review the changes before merging the preview branch. See <code>tools/ICONEX-CONTENT.md</code> for the publishing steps.</p>
+</main>
+<script>
+'use strict';
+const q=(s)=>document.querySelector(s), fields=q('#record'), pick=q('#records'), msg=q('#message');
+const paths={
+  'platform.json':'platform','featured-event.json':'featured','gallery-albums.js':'gallery'
+};
+const galleryPrefix='window.iCONEXGalleryAlbums = ';
+let file='', type='', root, choices=[], baseline='';
+const notify=(message)=>{msg.textContent=message;};
+const localPath=(s)=>typeof s==='string'&&/^\/(?!\/)[\w.\-/]+$/.test(s)&&!s.split('/').includes('..');
+function https(s) {
+  try {return new URL(s).protocol==='https:';} catch (_) {return false;}
+}
+function requireText(o,keys) {
+  if (!o || !keys.every(k=>typeof o[k]==='string' && o[k].trim())) throw Error('Fill in '+keys.join(', ')+'.');
+}
+function dimensions(o){
+  if (![o.width,o.height].every(x=>Number.isInteger(x)&&x>0)) throw Error('Width and height must be positive integers.');
+}
+function verifyEvent(o,featured=false) {
+  requireText(o,['slug','status','industry','category','description','image',...(featured?[]:['title','date','source'])]);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(o.slug)) throw Error('Use a lowercase, hyphenated event slug.');
+  if (!['Upcoming','Past'].includes(o.status)) throw Error('Status must be Upcoming or Past.');
+  if (!Number.isInteger(o.year)||o.year<1900||o.year>2200) throw Error('Enter a verified four-digit year.');
+  if (!localPath(o.image)) throw Error('Event image must use a path within the site.');
+  if (o.source&&!https(o.source)) throw Error('Event source needs an HTTPS URL.');
+  dimensions(o);
+}
+function verifyProfile(o) {
+  requireText(o,['name','role','designation','bio','source']);
+  if (!https(o.source)|| (o.image&&!https(o.image)&&!localPath(o.image))) throw Error('Enter a verified source URL and an HTTPS or local image path.');
+}
+function verifyPhoto(o,album) {
+  requireText(o,['src','category','alt','caption','sourceUrl']);
+  if (!localPath(o.src)||!o.src.startsWith('/images/gallery/'+album.slug+'/')||!https(o.sourceUrl)) throw Error('Use a local image in this album and supply its original HTTPS source.');
+  dimensions(o);
+}
+function draw(wanted) {
+  choices=[];
+  const add=(key,label,get,set,check=()=>{},album=null)=>choices.push({key,label,get,set,check,album});
+  if(type==='platform'){
+    add('upcoming','Featured event',()=>root.upcoming,v=>{root.upcoming=v;},v=>verifyEvent(v,true));
+    root.upcoming.resources ||= {profiles:[]};
+    root.upcoming.resources.profiles ||= [];
+    root.upcoming.resources.profiles.forEach((p,i)=>add('profile'+i,'Profile · '+p.name,()=>root.upcoming.resources.profiles[i],v=>{root.upcoming.resources.profiles[i]=v;},verifyProfile));
+    root.additional_events ||= [];
+    root.additional_events.forEach((x,i)=>add('event'+i,'Event · '+x.title,()=>root.additional_events[i],v=>{root.additional_events[i]=v;},v=>verifyEvent(v)));
+    add('full','Full platform settings',()=>root,v=>{root=v;},v=>verifyEvent(v.upcoming,true));
+  } else if(type==='featured'){
+    add('featured','Featured event details and registration links',()=>root,v=>{root=v;},v=>{
+      requireText(v,['name','description','date','venue','source']);
+      if (!https(v.source)||!Array.isArray(v.actions)||!v.actions.length||!v.actions.every(a=>a.label&&https(a.url))) throw Error('Use verified HTTPS registration links.');
+    });
+  } else {
+    root.forEach((album,i)=>{
+      add('album'+i,'Album · '+album.name,()=>root[i],v=>{root[i]=v;},v=>{
+        requireText(v,['name','date','slug','sourceUrl']);
+        if (!Array.isArray(v.photos)||!v.cover||!https(v.sourceUrl)) throw Error('Retain the album cover, photo list and official source.');
+      },i);
+      album.photos.forEach((photo,j)=>add('album'+i+'photo'+j,'Photo · '+album.name+' · '+(j+1),()=>root[i].photos[j],v=>{root[i].photos[j]=v;},v=>verifyPhoto(v,root[i]),i));
+    });
+  }
+  pick.replaceChildren(...choices.map(x=>new Option(x.label,x.key)));
+  if(choices.some(x=>x.key===wanted)) pick.value=wanted;
+  loadRecord();
+}
+function loadRecord(){
+  const entry=choices.find(c=>c.key===pick.value);
+  if(!entry)return;
+  baseline=JSON.stringify(entry.get(),null,2);
+  fields.value=baseline;
+  for(const el of document.querySelectorAll('[data-add]')) {
+    el.hidden=el.dataset.add==='photo'?type!=='gallery':type!=='platform';
+    el.disabled=el.hidden || (el.dataset.add==='photo'&&entry.album===null);
+  }
+}
+function verifyRoot() {
+  if(type==='platform'){
+    verifyEvent(root.upcoming,true);
+    (root.upcoming.resources?.profiles||[]).forEach(verifyProfile);
+    (root.additional_events||[]).forEach(o=>verifyEvent(o));
+    const slugs=[root.upcoming.slug,...(root.additional_events||[]).map(x=>x.slug)];
+    if(new Set(slugs).size!==slugs.length) throw Error('Each event needs a unique slug.');
+  } else if(type==='gallery'){
+    for(const a of root){
+      const photos=new Set();
+      for(const p of a.photos){
+        if(photos.has(p.src))throw Error('Duplicate photograph in '+a.name+'.');
+        photos.add(p.src);
+      }
+    }
+  }
+}
+function saveRecord(){
+  const key=pick.value;
+  const item=choices.find(c=>c.key===key);
+  if(!item)return;
+  const parsed=JSON.parse(fields.value);
+  item.check(parsed);
+  item.set(parsed);
+  draw(key);
+}
+q('#import').addEventListener('change',async(e)=>{
+  const incoming=e.target.files[0]; if(!incoming)return;
+  try{
+    const kind=paths[incoming.name];
+    if(typeof kind!=='string')throw Error('Choose platform.json, featured-event.json, or gallery-albums.js.');
+    let contents=await incoming.text();
+    if(kind==='gallery'){
+      if (!contents.includes(galleryPrefix))throw Error('Not an iCONEX gallery manifest.');
+      contents=contents.split(galleryPrefix,2)[1].trim().replace(/;$/,'');
+    }
+    const candidate=JSON.parse(contents);
+    if(kind==='gallery'?!Array.isArray(candidate)||!candidate.length||!candidate.every(x=>Array.isArray(x.photos)):!candidate||typeof candidate!=='object'||Array.isArray(candidate)||kind==='platform'&&!candidate.upcoming)throw Error('This content file has an unexpected structure.');
+    file=incoming.name;type=kind;root=candidate;draw();q('#studio').disabled=false;
+    notify('Opened '+file+'. Draft changes are not published.');
+  }catch(error){notify(error.message);}
+});
+pick.addEventListener('change',loadRecord);
+q('#edit').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  try{saveRecord();notify('Record saved in the local draft. Export when ready.');}catch(error){notify(error.message);}
+});
+q('#add-actions').addEventListener('click',(e)=>{
+  const kind=e.target.dataset.add;if(!kind)return;
+  try{
+    if(fields.value!==baseline)saveRecord();
+    if(kind==='profile'){
+      const i=root.upcoming.resources.profiles.push({name:'',role:'',designation:'',bio:'',image:'',source:''})-1;draw('profile'+i);
+    }else if(kind==='event'){
+      const i=root.additional_events.push({slug:'',title:'',status:'Upcoming',year:null,date:'',venue:'',country:'',industry:'',category:'',description:'',image:'',width:null,height:null,source:''})-1;draw('event'+i);
+    }else{
+      const index=choices.find(c=>c.key===pick.value).album;
+      const album=root[index], i=album.photos.push({src:'/images/gallery/'+album.slug+'/',width:null,height:null,sourceIndex:Math.max(0,...album.photos.map(p=>p.sourceIndex||0))+1,sourceUrl:'',category:'Event Highlights',alt:'',caption:''})-1;
+      draw('album'+index+'photo'+i);
+    }
+    notify('New draft record. Fill in each verified field and save it before exporting.');fields.focus();
+  }catch(error){notify(error.message);}
+});
+q('#export').addEventListener('click',()=>{
+  try{
+    if(fields.value!==baseline)saveRecord();
+    verifyRoot();
+    const raw=JSON.stringify(root,null,type==='gallery'?0:2);
+    const content=type==='gallery'?'/* iCONEX event archive. See gallery/README.md for asset provenance and maintenance. */\n'+galleryPrefix+raw+';\n':raw+'\n';
+    const blob=URL.createObjectURL(new Blob([content],{type:'text/plain'}));
+    const a=document.createElement('a');a.href=blob;a.download=file;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(blob),1000);
+    notify('Exported '+file+'. Review and publish it through the project repository.');
+  }catch(error){notify(error.message);}
+});
+</script>
+</html>

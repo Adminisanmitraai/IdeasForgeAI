@@ -14,6 +14,7 @@
     { id: 'gb', code: 'UK', name: 'United Kingdom', region: 'European Partner Network', city: 'London', focus: 'Cross-border partnerships and international delegate participation.', lon: -0.1, lat: 51.5 },
     { id: 'us', code: 'US', name: 'United States of America', region: 'North American Partner Network', city: '', focus: 'International delegate connections and cross-border industry partnerships.', pinLocation: 'Central United States', lon: -95.0, lat: 39.0 }
   ];
+  const eventCountries = new Map([['in','India'],['bh','Bahrain'],['om','Oman']]);
   const byId = new Map(markets.map(market => [market.id, market]));
   const overline = 'CROSS-BORDER REACH &amp; GLOBAL FOOTPRINT';
   const lead = 'iCONEX supports projects and industry platforms across multiple markets—connecting governments, international delegates, and enterprise ecosystems worldwide.';
@@ -75,6 +76,7 @@
         <p class="ix-markets-tooltip-region"></p><strong class="ix-markets-tooltip-name"></strong><p class="ix-markets-tooltip-city"></p><p class="ix-markets-tooltip-focus"></p>
       </div>
       <div class="ix-markets-directory" role="group" aria-label="Select a market">${markets.map(market => button(market, false)).join('')}</div>
+      <div class="ix-markets-related"><p data-market-related role="status">Choose a market to see whether the Event Explorer has events from that country.</p><a class="ixp-button ixp-outline" data-market-events href="/events/explore/">Browse Event Explorer</a></div>
     </ix-markets-map>`;
   }
   function desks() {
@@ -92,7 +94,7 @@
   }
   window.iconexGlobalPresencePage = function globalPresencePage() {
     const countries = markets.map(market => `<article class="ix-markets-country"><p class="ix-markets-tooltip-region">${market.region}</p><h2 class="ix-markets-country-name">${text(market.name)}</h2>${market.city ? `<p class="ix-markets-country-city">${text(market.city)}</p>` : ''}<p class="ix-markets-country-focus">${text(market.focus)}</p></article>`);
-    return `<section id="ix-markets-directory-page" class="ix-markets ix-markets-page" aria-labelledby="ix-markets-heading"><div class="ix-markets-inner">${header('h1', 'Global Presence')}<div class="ix-markets-country-list">${countries.join('')}</div>${desks()}</div></section>`;
+    return `<section id="ix-markets-directory-page" class="ix-markets ix-markets-page" aria-labelledby="ix-markets-heading"><div class="ix-markets-inner">${header('h1', 'Global Presence')}${mapStage()}<div class="ix-markets-country-list">${countries.join('')}</div>${desks()}</div></section>`;
   };
   function withMarkets() {
     const html = previousHero.apply(this, arguments);
@@ -200,6 +202,18 @@
         button.setAttribute('aria-pressed', String(button.dataset.market === this.selected));
         if (active) button.setAttribute('aria-describedby', 'ix-markets-tip');
         else button.removeAttribute('aria-describedby');
+      }
+      if (this.eventSelection !== this.selected) {
+        this.eventSelection = this.selected;
+        const country = eventCountries.get(this.selected);
+        const selectedMarket = byId.get(this.selected);
+        const events = this.querySelector('[data-market-events]');
+        const message = this.querySelector('[data-market-related]');
+        events.href = country ? '/events/explore/?country=' + encodeURIComponent(country) : '/events/explore/';
+        events.textContent = country ? 'Explore events in ' + country : 'Browse Event Explorer';
+        message.textContent = country ? 'Browse verified event listings for ' + country + '.'
+          : selectedMarket ? 'No verified event listings for ' + selectedMarket.name + ' are in the Explorer yet.'
+          : 'Choose a market to see whether the Event Explorer has events from that country.';
       }
       this.canvas.classList.toggle('has-active', Boolean(market));
       for (const callout of this.canvas.querySelectorAll('.ix-markets-callout')) callout.classList.toggle('is-active', callout.dataset.market === this.shown);

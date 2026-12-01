@@ -5,6 +5,7 @@
   const labels = [
     ["Home", "/"],
     ["About Us", "/about"],
+    ["Event Explorer", "/events/explore/"],
     ["iCONEX Create", "/events/iconex-create"],
     ["iCONEX Execute", "/events/iconex-execute"],
     ["iCONEX Digital", "/events/iconex-digital"],
@@ -54,7 +55,9 @@
   function eventLink(name, subtitle, href, icon) {
     return '<li><a class="ix-event-link" href="' + href + '" data-ix-route><span class="ix-event-icon" aria-hidden="true">' + icon + '</span><span class="ix-event-copy"><strong>' + name + '</strong><small>' + subtitle + '</small></span></a></li>';
   }
+  const explorerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg>';
   const events =
+    eventLink("Event Explorer", "Browse upcoming events and the event archive", "/events/explore/", explorerIcon) +
     eventLink("iCONEX Create", "Internal conferences, summits & forums originated by us", "/events/iconex-create", createIcon) +
     eventLink("iCONEX Execute", "Custom exhibition stalls, pavilions & client events built by us", "/events/iconex-execute", executeIcon) +
     eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon) +

@@ -5,8 +5,20 @@
   "venue": "Gulf Convention Centre, Kingdom of Bahrain",
   "source": "https://aihsse.com/",
   "actions": [
-    {"label":"Exhibit","url":"https://aihsse.com/book-a-stand.php"},
-    {"label":"Sponsor","url":"https://aihsse.com/sponsorship-registration.php"},
-    {"label":"Attend","url":"https://aihsse.com/delegate-registration.php"}
+    {
+      "label": "Become an Exhibitor",
+      "url": "https://aihsse.com/book-a-stand.php",
+      "role": "exhibitor"
+    },
+    {
+      "label": "Become a Sponsor",
+      "url": "https://aihsse.com/sponsorship-registration.php",
+      "role": "sponsor"
+    },
+    {
+      "label": "Attend",
+      "url": "https://aihsse.com/delegate-registration.php",
+      "role": "delegate"
+    }
   ]
 }
