@@ -14,6 +14,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
+  align-items: stretch;
   gap: clamp(16px, 2vw, 28px);
 }
 
@@ -23,6 +24,7 @@
   box-sizing: border-box;
   min-width: 0;
   width: 100%;
+  max-width: 606px;
   margin: 0;
   padding: clamp(18px, 2.5vw, 32px);
   border: 1px solid rgba(55, 75, 140, .23);
@@ -31,8 +33,7 @@
   box-shadow: 0 12px 32px rgba(55, 75, 140, .08);
 }
 
-.ix-home-event-grid > .ix-feature { max-width: 583px; }
-.ix-home-participation { max-width: 629px; scroll-margin-top: 92px; }
+.ix-home-participation { scroll-margin-top: 92px; }
 .ix-home-participation h2 { font-size: clamp(27px, 3vw, 40px); }
 .ix-home-participation .ixp-intro { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; }
 .ix-home-participation .ixp-role-actions {
@@ -64,6 +65,9 @@
 .ix-home-event-grid .ix-feature-actions :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
 .ix-home-event-grid .ix-feature-details { align-self: flex-start; }
 
+@media (min-width: 768px) {
+  .ix-home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1160px) {
   .ix-home-participation .ixp-role-actions { display: flex; }
   .ix-home-participation .ixp-role-actions .ixp-button { flex: 1 1 auto; }
