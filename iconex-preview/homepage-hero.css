@@ -72,7 +72,8 @@
   gap: 8px;
   margin: auto 0 0;
 }
-.ix-home-event-grid .ix-home-card-ctas :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
+.ix-home-event-grid .ix-home-card-ctas .ixp-button { padding-inline: 8px; }
+.ix-home-event-grid .ix-feature-teaser-row { grid-template-columns: minmax(0, 1fr); }
 .ix-home-event-grid .ix-feature-details { align-self: flex-start; margin-top: 0; }
 .ix-home-event-grid .ix-feature-home-image {
   display: block;
@@ -91,10 +92,9 @@
 
 @media (min-width: 768px) {
   .ix-home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ix-home-event-grid .ix-home-feature-content .ix-feature-date { margin-top: auto; margin-bottom: 0; }
+  .ix-home-event-grid .ix-home-feature-content .ix-feature-date { margin-bottom: 0; }
   .ix-home-event-grid .ix-home-feature-content .ix-feature-description { margin-bottom: 14px; }
   .ix-home-participation .ixp-note p { min-height: 4.5em; }
-  .ix-home-participation .ix-home-card-ctas { min-height: 96px; }
   @supports (grid-template-rows: subgrid) {
     .ix-home-event-grid { grid-template-rows: auto auto auto; row-gap: 0; }
     .ix-home-event-grid > :is(.ix-home-participation, .ix-feature) {
@@ -121,54 +121,38 @@
 @media (max-width: 420px) {
   .ix-home-event-grid .ix-home-card-ctas { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .ix-home-event-grid .ix-feature-action { transition: color .18s ease, background-color .18s ease; }
-}
-
-
-/* The poster occupies the same action slot as the former Explore Event link. */
+/* Single homepage teaser action. The event artwork remains above the date. */
 .ix-feature-teaser {
-  position: relative;
-  display: grid;
-  place-items: center;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 44px;
-  isolation: isolate;
-  overflow: hidden;
+  padding: 10px 16px;
   border: 1px solid #374B8C;
   border-radius: 7px;
   background: #374B8C;
   color: #FFFFFF;
+  font: 700 14px/1.35 Manrope, Inter, Arial, sans-serif;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
 }
-.ix-feature-teaser img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
+.ix-feature-teaser svg { flex: 0 0 auto; }
+.ix-feature-teaser:hover { background: #FFFFFF; color: #374B8C; }
+@media (prefers-reduced-motion: no-preference) {
+  .ix-feature-teaser { transition: background-color .18s ease, color .18s ease; }
 }
-.ix-feature-teaser::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgba(55, 75, 140, .42);
-}
-.ix-feature-teaser-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  margin: 4px;
-  padding: 4px 9px;
-  border: 1px solid #FFFFFF;
-  border-radius: 999px;
-  background: #374B8C;
-  color: #FFFFFF;
-  font: 700 12px/1.3 Manrope, Inter, Arial, sans-serif;
-}
-.ix-feature-teaser:hover .ix-feature-teaser-play { background: #FFFFFF; color: #374B8C; }
+.ix-home-event-grid .ix-feature-teaser[hidden],
+.ix-home-upcoming-controls[hidden],
+.ix-feature-video-error[hidden] { display: none; }
+.ix-home-upcoming-nav { display: grid; justify-items: start; gap: 10px; }
+.ix-home-upcoming-all { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 5px; min-height: 44px; font-weight: 700; }
+.ix-home-upcoming-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.ix-home-upcoming-controls button { text-transform: uppercase; }
+.ix-home-upcoming-controls button:disabled { opacity: .55; cursor: default; }
 
 .ix-feature-video-dialog {
   box-sizing: border-box;

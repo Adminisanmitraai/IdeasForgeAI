@@ -44,7 +44,9 @@ for path in pages:
                 assert available(value),(path,value)
             else:
                 assert not value or value.startswith(('https://','#')),(path,value)
-assert not (root/'events/tools/index.html').exists()
+retired_tools = root/'events/tools/index.html'
+if retired_tools.exists():
+    assert any(x.get('http-equiv') == 'refresh' and x.get('content') == '0; url=/events/explore/' for x in Page(retired_tools).find('meta'))
 for path in root.rglob('*.html'):
     html = path.read_text()
     assert not any(marker in html for marker in ('/events/tools/', 'data-exhibition-budget', 'data-budget-result')), path
@@ -64,7 +66,7 @@ assert [x['value'] for x in home.find('option')] == ['exhibitor','sponsor','dele
 assert any(x.get('for')=='ixp-role-select' for x in home.find('label'))
 home_html = (root/'index.html').read_text()
 hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
-home_hero, event_band = hero_and_event.split('<div class="ix-home-event-band">', 1)
+home_hero, event_band = hero_and_event.split('<section id="upcoming-events"', 1)
 assert 'Compare sponsorship and estimate your exhibition budget' not in event_band
 assert 'Enquiry and registration information is submitted on the official event website.' not in event_band
 assert home_hero.rstrip().endswith('</section>')
@@ -74,7 +76,12 @@ assert all(x in home_hero for x in ['Explore Events', 'Discover Our 4D Approach'
 assert 'id="participate"' not in home_hero and 'data-event-card' not in home_hero
 assert event_band.index('class="ix-home-event-grid"') < event_band.index('data-event-card') < event_band.index('id="participate"')
 assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
-assert all(x in event_band for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Watch teaser','20–22 April 2027','Gulf Convention Centre'])
+assert all(x in event_band for x in ['Watch Event Teaser','20–22 April 2027','Gulf Convention Centre'])
+assert 'Explore all event details' in event_band
+assert ('data-upcoming-next' in event_band) == (sum(x['data-status']=='Upcoming' for x in event_cards) > 1)
+assert not any('data-feature-role' in x for x in home.find('a'))
+for page in ('events/all-events/index.html', 'events/upcoming-events/index.html'):
+    assert len([x for x in Page(root/page).find('a') if 'data-feature-role' in x]) == 3
 card = event_band.split('</aside>', 1)[0]
 assert 'class="ix-feature-home-image"' in card and 'View event details' in card
 internal, = [x for x in home.find('a') if 'ix-feature-internal-details' in x.get('class','')]
@@ -92,6 +99,9 @@ assert all(available(x['href']) for x in home.find('a') if x.get('href','').star
 assert all(available(x['src']) for x in home.find('img'))
 explorer_links = [a for a in Page(explore).find('a') if a.get('href','').startswith('/events/details/')]
 assert len(explorer_links)==len(event_cards)
+detail = Page(root/'events/details/ai-hsse-2027/index.html')
+assert any('ixp-featured-event-detail' in x.get('class','') for x in detail.find('div'))
+assert any(x.get('href','').startswith('/events/details/featured-layout.css?') for x in detail.find('link'))
 names = [a.get('aria-label') for a in explorer_links]
 assert all(name and name.startswith('View event details for ') for name in names)
 assert len(set(names))==len(names)

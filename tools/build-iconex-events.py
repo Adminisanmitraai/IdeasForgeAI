@@ -86,7 +86,8 @@ def detail(row,settings):
     links=[a(x['url'],x['label']) for x in row.get('actions',[])]
     if row.get('gallery'): links.append(a(row['gallery'],'View official event photographs'))
     links.append(a(row['source'],'Official event source','ixp-button ixp-outline'))
-    content=f'''<div class="ixp-wrap ixp-section"><nav aria-label="Event navigation">{a('/events/explore/','← Back to Event Explorer','ixp-text')}</nav>
+    layout = ' ixp-featured-event-detail' if row['slug']==settings['upcoming']['slug'] else ''
+    content=f'''<div class="ixp-wrap ixp-section{layout}"><nav aria-label="Event navigation">{a('/events/explore/','← Back to Event Explorer','ixp-text')}</nav>
 <section class="ixp-detail"><div>{intro}<h1>{e(row['title'])}</h1><p class="ixp-intro">{e(row['description'])}</p><p><strong>{e(row['date'])}</strong> {e(row.get('venue',''))}</p>
 <div class="ixp-actions">{''.join(links)}</div></div><figure>{image(row,True)}<figcaption>{e(row.get('image_caption',''))}</figcaption></figure></section>'''
     if row.get('resources'):
@@ -120,6 +121,8 @@ def build():
     for row in rows:
         path=root/'events/details'/row['slug']/'index.html'; path.parent.mkdir(parents=True,exist_ok=True)
         detail_styles='<link rel="stylesheet" href="/events/details/detail.css?v=20261201-explorer-alignment">\n'
+        if row['slug']==s['upcoming']['slug']:
+            detail_styles += '<link rel="stylesheet" href="/events/details/featured-layout.css?v=20261201">\n'
         path.write_text(shell(row['title'],row['description'],detail(row,s),extra_styles=detail_styles))
     rows.sort(key=lambda x:(x['status']!='Upcoming',-int(x['year']),x['title']))
     explorer=f'''<div class="ixp-wrap ixp-section ixe-explorer">
