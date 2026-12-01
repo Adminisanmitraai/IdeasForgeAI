@@ -2,10 +2,11 @@
    No main element is created, replaced, or mutated here. */
 (function () {
   "use strict";
+  const explorerPath = "/events/explore/";
   const labels = [
     ["Home", "/"],
     ["About Us", "/about"],
-    ["Event Explorer", "/events/explore/"],
+    ["Event Explorer", explorerPath],
     ["iCONEX Create", "/events/iconex-create"],
     ["iCONEX Execute", "/events/iconex-execute"],
     ["iCONEX Digital", "/events/iconex-digital"],
@@ -55,9 +56,7 @@
   function eventLink(name, subtitle, href, icon) {
     return '<li><a class="ix-event-link" href="' + href + '" data-ix-route><span class="ix-event-icon" aria-hidden="true">' + icon + '</span><span class="ix-event-copy"><strong>' + name + '</strong><small>' + subtitle + '</small></span></a></li>';
   }
-  const explorerIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg>';
   const events =
-    eventLink("Event Explorer", "Browse upcoming events and the event archive", "/events/explore/", explorerIcon) +
     eventLink("iCONEX Create", "Internal conferences, summits & forums originated by us", "/events/iconex-create", createIcon) +
     eventLink("iCONEX Execute", "Custom exhibition stalls, pavilions & client events built by us", "/events/iconex-execute", executeIcon) +
     eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon) +
@@ -73,6 +72,7 @@
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/" data-ix-route>Home</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/about" data-ix-route>About Us</a></li>' +
         '<li class="ix-nav-item" id="ix-events-item"><button id="ix-events-toggle" class="ix-nav-link" type="button" aria-expanded="false" aria-controls="ix-events-links">Events ' + chev + '</button><ul id="ix-events-links" class="ix-dropdown" hidden>' + events + '</ul></li>' +
+        '<li class="ix-nav-item"><a class="ix-nav-link" href="' + explorerPath + '" data-ix-route>Event Explorer</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/gallery" data-ix-route>Gallery</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/career" data-ix-route>Career</a></li>' +
       '</ul></nav>' +
@@ -83,6 +83,7 @@
       '<nav aria-label="Mobile navigation"><ul class="ix-drawer-links">' +
         '<li><a href="/" data-ix-route>Home</a></li><li><a href="/about" data-ix-route>About Us</a></li>' +
         '<li><details id="ix-mobile-events"><summary>Events ' + chev + '</summary><ul>' + events + '</ul></details></li>' +
+        '<li><a href="' + explorerPath + '" data-ix-route>Event Explorer</a></li>' +
         '<li><a href="/gallery" data-ix-route>Gallery</a></li><li><a href="/career" data-ix-route>Career</a></li>' +
       '</ul></nav><div class="ix-drawer-bottom"><a class="ix-contact" href="/contact" data-ix-route>Contact Us <span aria-hidden="true">↗</span></a></div></dialog>';
 
@@ -168,11 +169,11 @@
   document.addEventListener("DOMContentLoaded", function () {
     syncMetadata();
     const page = currentRoute();
-    const isEvent = page.startsWith("/events/");
+    const isEvent = page.startsWith("/events/") && page !== normalize(explorerPath);
     const active = page.startsWith("/gallery/") ? "/gallery" : page;
     document.querySelectorAll("#ix-shared-header [aria-current]").forEach(a => a.removeAttribute("aria-current"));
     document.querySelectorAll("#ix-shared-header a[data-ix-route]").forEach(a => {
-      if (a.getAttribute("href") === active) a.setAttribute("aria-current","page");
+      if (normalize(a.getAttribute("href")) === active) a.setAttribute("aria-current","page");
     });
     const btn = document.querySelector("#ix-events-toggle");
     if (btn) btn.dataset.current = String(isEvent);
