@@ -28,7 +28,8 @@
     exhibitor:{title:'Exhibitor',body:'Showcase your products or technology. Contact the exhibition team for current stands, sizes and the floor plan.', label:'Open the exhibitor enquiry form',href:'https://aihsse.com/book-a-stand.php'},
     sponsor:{title:'Corporate Sponsor',body:'Compare official branding and engagement options, then tell the team which package interests you.',label:'Open the sponsorship enquiry form',href:'https://aihsse.com/sponsorship-registration.php'},
     delegate:{title:'Senior Delegate',body:'Explore the official conference overview and complete the event’s delegate registration form.',label:'Open delegate registration',href:'https://aihsse.com/delegate-registration.php'},
-    partner:{title:'Strategic Partner',body:'Discuss strategic partnership objectives with the event team. Choose the strategic tier or describe your needs on the official form.',label:'Open the partnership enquiry form',href:'https://aihsse.com/sponsorship-registration.php'}
+    partner:{title:'Strategic Partner',body:'Discuss strategic partnership objectives with the event team. Choose the strategic tier or describe your needs on the official form.',label:'Open the partnership enquiry form',href:'https://aihsse.com/sponsorship-registration.php'},
+    visitor:{title:'Visitor',body:'Explore the exhibition, discover HSSE technologies and meet participating companies. Visitor registration is for the exhibition hall only.',label:'Register as a Visitor',href:'https://www.aihsse.com/visitor-registration.php'}
   };
   function mount(doc,location,history,view) {
     const filters=doc.querySelector('[data-event-filters]');
@@ -95,10 +96,13 @@
     if (participation) {
       const buttons=[...participation.querySelectorAll('[data-role-choice]')];
       const target=participation.querySelector('[data-role-link]');
+      const rolePicker=participation.querySelector('[data-role-picker]');
+      const roleSelect=participation.querySelector('[data-role-select]');
       const formLinks=new Map([...doc.querySelectorAll('[data-feature-role]')].map(a=>[a.dataset.featureRole,a.href]));
       function show(key) {
         if (!Object.hasOwn(ROLE,key)) return;
         const route=ROLE[key];
+        if (roleSelect) roleSelect.value=key;
         buttons.forEach(a=>a.setAttribute('aria-pressed',String(a.dataset.roleChoice===key)));
         participation.querySelector('[data-role-title]').textContent=route.title;
         participation.querySelector('[data-role-body]').textContent=route.body;
@@ -107,7 +111,11 @@
         target.href=formLinks.get(key==='partner'?'sponsor':key)||route.href;
       }
       buttons.forEach(button=>{button.hidden=false;button.addEventListener('click',()=>show(button.dataset.roleChoice));});
-      show('exhibitor');
+      if (rolePicker && roleSelect) {
+        rolePicker.hidden=false;
+        roleSelect.addEventListener('change',()=>show(roleSelect.value));
+      }
+      show(roleSelect?.value || 'exhibitor');
       doc.addEventListener('click',event=>{
         const link=event.target.closest('a[data-feature-role],a[data-role-link]');
         const role=link?.dataset.featureRole || link?.dataset.enquiryRole;

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
 <link rel="stylesheet" href="/featured-event.css?v=20261201-hero-layout">
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-hero-layout">
-<link rel="stylesheet" href="/homepage-hero.css?v=20261201-a11y-summary">
+<link rel="stylesheet" href="/homepage-hero.css?v=20261201-participation-alignment">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <script src="/shared-chrome.js?v=explorer-nav-20261201" defer></script>
 </head><body>
@@ -44,11 +44,13 @@
   <div class="ix-home-event-grid">
       <!-- featured-event:start -->
 <aside class="ix-feature" aria-labelledby="featured-event" data-event-card>
+<div class="ix-home-card-content ix-home-feature-content">
   <p class="ix-feature-kicker">Featured upcoming event</p>
   <h2 id="featured-event">AI-HSSE 2027</h2>
   <p class="ix-feature-description">International Conference &amp; Exhibition on AI in Health, Safety, Security &amp; Environment</p>
   <p class="ix-feature-date"><strong>20–22 April 2027</strong><span>Gulf Convention Centre, Kingdom of Bahrain</span></p>
-  <div class="ix-feature-actions" aria-label="Participate in AI-HSSE 2027">
+</div>
+  <div class="ix-feature-actions ix-home-card-ctas" aria-label="Participate in AI-HSSE 2027">
     <a class="ix-feature-action" data-feature-role="exhibitor" href="https://aihsse.com/book-a-stand.php" aria-label="Become an Exhibitor at AI-HSSE 2027">Become an Exhibitor</a>
     <a class="ix-feature-action" data-feature-role="sponsor" href="https://aihsse.com/sponsorship-registration.php" aria-label="Become a Sponsor at AI-HSSE 2027">Become a Sponsor</a>
     <a class="ix-feature-action" data-feature-role="delegate" href="https://aihsse.com/delegate-registration.php" aria-label="Register as a Delegate at AI-HSSE 2027">Register as a Delegate</a>
@@ -60,7 +62,9 @@
       </span>
     </a>
   </div>
+<div class="ix-home-card-meta">
   <a class="ix-feature-details" href="https://aihsse.com/">Visit the official event website ↗</a>
+</div>
 </aside>
 <dialog id="ix-feature-video" class="ix-feature-video-dialog" aria-labelledby="ix-feature-video-title">
   <div class="ix-feature-video-header">
@@ -77,28 +81,41 @@
 </dialog>
 <!-- featured-event:end -->
       <section id="participate" class="ixp-wrap ix-home-participation" data-participation aria-labelledby="ixp-participate-title">
-        <p class="ixp-kicker">AI-HSSE 2027 · Participation</p>
-        <h2 id="ixp-participate-title">Choose how you take part</h2>
-        <p class="ixp-intro">Showcase a solution, build a partnership or meet peers in Bahrain. Choose your role to find the right information and official event form.</p>
-        <div class="ixp-role-actions" role="group" aria-label="Choose a participation type">
-          <button type="button" class="ixp-button" data-role-choice="exhibitor" aria-pressed="true" aria-controls="ixp-role-info" hidden>Exhibitor</button>
-          <button type="button" class="ixp-button" data-role-choice="sponsor" aria-pressed="false" aria-controls="ixp-role-info" hidden>Corporate Sponsor</button>
-          <button type="button" class="ixp-button" data-role-choice="delegate" aria-pressed="false" aria-controls="ixp-role-info" hidden>Senior Delegate</button>
-          <button type="button" class="ixp-button" data-role-choice="partner" aria-pressed="false" aria-controls="ixp-role-info" hidden>Strategic Partner</button>
-        </div>
-        <div class="ixp-note" id="ixp-role-info">
-          <div aria-live="polite" aria-atomic="true">
+        <div class="ix-home-card-content">
+          <p class="ixp-kicker">AI-HSSE 2027 · Participation</p>
+          <h2 id="ixp-participate-title">Choose how you take part</h2>
+          <p class="ixp-intro">Showcase a solution, build a partnership or meet peers in Bahrain. Choose your role to find the right information and official event form.</p>
+          <div class="ixp-role-actions" role="group" aria-label="Choose a participation type">
+            <button type="button" class="ixp-button" data-role-choice="exhibitor" aria-pressed="true" aria-controls="ixp-role-info ixp-role-ctas" hidden>Exhibitor</button>
+            <button type="button" class="ixp-button" data-role-choice="sponsor" aria-pressed="false" aria-controls="ixp-role-info ixp-role-ctas" hidden>Corporate Sponsor</button>
+            <button type="button" class="ixp-button" data-role-choice="delegate" aria-pressed="false" aria-controls="ixp-role-info ixp-role-ctas" hidden>Senior Delegate</button>
+            <button type="button" class="ixp-button" data-role-choice="partner" aria-pressed="false" aria-controls="ixp-role-info ixp-role-ctas" hidden>Strategic Partner</button>
+            <button type="button" class="ixp-button" data-role-choice="visitor" aria-pressed="false" aria-controls="ixp-role-info ixp-role-ctas" hidden>Visitor</button>
+          </div>
+          <label class="ixp-role-picker" data-role-picker hidden for="ixp-role-select">
+            Select Your Participation Type
+            <select id="ixp-role-select" data-role-select aria-controls="ixp-role-info ixp-role-ctas">
+              <option value="exhibitor">Exhibitor</option>
+              <option value="sponsor">Corporate Sponsor</option>
+              <option value="delegate">Senior Delegate</option>
+              <option value="partner">Strategic Partner</option>
+              <option value="visitor">Visitor</option>
+            </select>
+          </label>
+          <div class="ixp-note" id="ixp-role-info" aria-live="polite" aria-atomic="true">
             <h3 data-role-title>Exhibitor</h3>
             <p data-role-body>Showcase your products or technology. Contact the exhibition team for current stands, sizes and the floor plan.</p>
           </div>
-          <div class="ixp-actions">
-            <a class="ixp-button" data-role-link href="https://aihsse.com/book-a-stand.php">Open the exhibitor enquiry form</a>
-            <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore AI-HSSE 2027</a>
-          </div>
-          <p class="ixp-disclosure">Enquiry and registration information is submitted on the official event website.</p>
-          <noscript><p><a class="ixp-text" data-role-fallback-sponsor href="https://aihsse.com/sponsorship-registration.php">Sponsor or partner enquiries</a> · <a class="ixp-text" data-role-fallback-delegate href="https://aihsse.com/delegate-registration.php">Delegate registration</a></p></noscript>
         </div>
-        <div class="ixp-more"><a class="ixp-text" href="/events/tools/">Compare sponsorship and estimate your exhibition budget</a></div>
+        <div class="ixp-actions ix-home-card-ctas" id="ixp-role-ctas">
+          <a class="ixp-button" data-role-link href="https://aihsse.com/book-a-stand.php">Open the exhibitor enquiry form</a>
+          <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore AI-HSSE 2027</a>
+        </div>
+        <div class="ix-home-card-meta">
+          <p class="ixp-disclosure">Enquiry and registration information is submitted on the official event website.</p>
+          <noscript><p><a class="ixp-text" data-role-fallback-sponsor href="https://aihsse.com/sponsorship-registration.php">Sponsor or partner enquiries</a> · <a class="ixp-text" data-role-fallback-delegate href="https://aihsse.com/delegate-registration.php">Delegate registration</a> · <a class="ixp-text" href="https://www.aihsse.com/visitor-registration.php">Register as a Visitor</a></p></noscript>
+          <div class="ixp-more"><a class="ixp-text" href="/events/tools/">Compare sponsorship and estimate your exhibition budget</a></div>
+        </div>
       </section>
   </div>
 </div>
@@ -120,6 +137,6 @@
 <script src="./global-markets.js?v=20261201-event-map" defer></script>
 <script src="./industry-expertise.js?v=20261114-industry-01" defer></script>
 <script src="/home-render.js?v=20261201" defer></script>
-<script src="/interactive-platform.js?v=20261201-enquiry-events" defer></script>
+<script src="/interactive-platform.js?v=20261201-visitor-selection" defer></script>
 <script src="/homepage-event-video.js?v=20261201-official-teaser" defer></script>
 </body></html>

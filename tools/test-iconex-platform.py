@@ -55,7 +55,10 @@ for country in ['India','Bahrain','Oman']:
     assert f"'{country}'" in (root/'global-markets.js').read_text()
 home=Page(root/'index.html')
 assert len(home.find('h1'))==1
-assert len([x for x in home.find('button') if 'data-role-choice' in x])==4
+choice_keys = [x['data-role-choice'] for x in home.find('button') if 'data-role-choice' in x]
+assert choice_keys == ['exhibitor','sponsor','delegate','partner','visitor']
+assert [x['value'] for x in home.find('option')] == choice_keys
+assert any(x.get('for')=='ixp-role-select' for x in home.find('label'))
 home_html = (root/'index.html').read_text()
 hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
 home_hero, event_band = hero_and_event.split('<div class="ix-home-event-band">', 1)

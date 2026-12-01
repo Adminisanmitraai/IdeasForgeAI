@@ -19,10 +19,12 @@ test('exhibition budget estimates stand, extras and percentage reserve from user
 test('invalid amounts or area cannot produce an estimate',()=>{
   for(const data of [{area:0,rate:12},{area:-1,rate:0},{area:5,rate:-2},{area:1,rate:5,other:'invalid'},{area:1,rate:5,contingency:101},{area:10001,rate:5},{area:1,rate:Infinity}]) assert.throws(()=>estimate(data));
 });
-test('all four participation roles route to the official event domain',()=>{
-  assert.deepEqual(Object.keys(ROLE),['exhibitor','sponsor','delegate','partner']);
+test('all five participation roles route to their official event forms',()=>{
+  assert.deepEqual(Object.keys(ROLE),['exhibitor','sponsor','delegate','partner','visitor']);
   const paths = ['book-a-stand.php','sponsorship-registration.php','delegate-registration.php','sponsorship-registration.php'];
-  Object.values(ROLE).forEach((item,i)=>assert.equal(item.href,'https://aihsse.com/'+paths[i]));
+  Object.values(ROLE).slice(0,4).forEach((item,i)=>assert.equal(item.href,'https://aihsse.com/'+paths[i]));
+  assert.equal(ROLE.visitor.href,'https://www.aihsse.com/visitor-registration.php');
+  assert.equal(ROLE.visitor.label,'Register as a Visitor');
 });
 
 test('shareable explorer filters preserve unrelated campaign params and fragments',()=>{

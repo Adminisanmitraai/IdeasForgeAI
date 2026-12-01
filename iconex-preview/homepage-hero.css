@@ -36,14 +36,23 @@
 .ix-home-participation { scroll-margin-top: 92px; }
 .ix-home-participation h2 { font-size: clamp(27px, 3vw, 40px); }
 .ix-home-participation .ixp-intro { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; }
-.ix-home-participation .ixp-role-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-block: 8px 14px;
-}
+.ix-home-card-content { padding-bottom: 16px; }
+.ix-home-feature-content { display: flex; flex-direction: column; }
+.ix-home-participation .ixp-role-actions { display: none; margin-block: 8px 12px; }
 .ix-home-participation .ixp-role-actions .ixp-button { padding-inline: 8px; }
+.ix-home-participation .ixp-role-picker {
+  display: grid;
+  gap: 5px;
+  margin-block: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.ix-home-participation .ixp-role-picker select { width: 100%; }
 .ix-home-participation .ixp-note { padding: clamp(14px, 2vw, 22px); }
-.ix-home-participation .ixp-more { margin-top: auto; padding-top: 14px; }
+.ix-home-participation .ixp-note p { margin: 0; }
+.ix-home-event-grid .ix-home-card-meta { padding-top: 12px; }
+.ix-home-event-grid .ix-home-card-meta .ixp-disclosure { margin: 0 0 6px !important; }
+.ix-home-participation .ixp-more { margin: 0; font-size: 14px; }
 
 .ix-home-event-grid .ix-feature h2 { font-size: clamp(34px, 4.1vw, 56px); }
 .ix-home-event-grid .ix-feature .ix-feature-description { font-size: clamp(16px, 1.5vw, 19px); }
@@ -57,23 +66,44 @@
 .ix-home-event-grid .ix-feature-date span { display: block; }
 .ix-home-event-grid .ix-feature-date strong { font-size: 17px; }
 .ix-home-event-grid .ix-feature-date span { margin-top: 3px; font-size: 14px; font-weight: 600; }
-.ix-home-event-grid .ix-feature-actions {
+.ix-home-event-grid .ix-home-card-ctas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 0;
+  grid-auto-rows: minmax(44px, auto);
+  align-content: start;
+  align-items: stretch;
+  gap: 8px;
+  margin: auto 0 0;
 }
-.ix-home-event-grid .ix-feature-actions :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
-.ix-home-event-grid .ix-feature-details { align-self: flex-start; }
+.ix-home-event-grid .ix-home-card-ctas :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
+.ix-home-event-grid .ix-feature-details { align-self: flex-start; margin-top: 0; }
 
 @media (min-width: 768px) {
   .ix-home-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ix-home-event-grid .ix-home-feature-content .ix-feature-date { margin-top: auto; margin-bottom: 0; }
+  .ix-home-event-grid .ix-home-feature-content .ix-feature-description { margin-bottom: 14px; }
+  .ix-home-participation .ix-home-card-ctas { min-height: 96px; }
+  @supports (grid-template-rows: subgrid) {
+    .ix-home-event-grid { grid-template-rows: auto auto auto; row-gap: 0; }
+    .ix-home-event-grid > :is(.ix-home-participation, .ix-feature) {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 3;
+    }
+    .ix-home-event-grid > .ix-feature { grid-column: 1; }
+    .ix-home-event-grid > .ix-home-participation { grid-column: 2; }
+    .ix-home-event-grid .ix-home-card-ctas { margin-top: 0; min-height: 0; }
+  }
 }
-@media (min-width: 1160px) {
+@media (min-width: 768px) and (max-width: 1100px) {
+  .ix-home-event-grid .ix-home-card-ctas { grid-auto-rows: minmax(56px, auto); }
+}
+@media (min-width: 1024px) {
   .ix-home-participation .ixp-role-actions { display: flex; }
   .ix-home-participation .ixp-role-actions .ixp-button { flex: 1 1 auto; }
 }
-@media (max-width: 360px) {
-  .ix-home-event-grid .ix-feature-actions { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 420px) {
+  .ix-home-event-grid .ix-home-card-ctas { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ix-home-event-grid .ix-feature-action { transition: color .18s ease, background-color .18s ease; }
