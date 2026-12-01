@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
 <link rel="stylesheet" href="/featured-event.css?v=20261201-hero-layout">
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-hero-layout">
-<link rel="stylesheet" href="/homepage-hero.css?v=20261201-event-band">
+<link rel="stylesheet" href="/homepage-hero.css?v=20261201-official-teaser">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <script src="/shared-chrome.js?v=explorer-nav-20261201" defer></script>
 </head><body>
@@ -35,7 +35,6 @@
       <p class="ix-mission-lead">Meet decision-makers, showcase your solutions and develop partnerships at iCONEX exhibitions and conferences. Explore upcoming events or see how past editions brought industries together.</p>
       <div class="ix-mission-actions">
         <a class="ix-mission-button ix-mission-primary" href="/events/explore/">Explore Events</a>
-        <a class="ix-mission-button ix-mission-secondary" href="#participate">Register Your Interest</a>
         <a class="ix-mission-button ix-mission-secondary" href="#methodology">Discover Our 4D Approach <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -43,6 +42,35 @@
 </section>
 <div class="ix-home-event-band">
   <div class="ix-home-event-grid">
+      <!-- featured-event:start -->
+<aside class="ix-feature" aria-labelledby="featured-event" data-event-card>
+  <p class="ix-feature-kicker">Featured upcoming event</p>
+  <h2 id="featured-event">AI-HSSE 2027</h2>
+  <p class="ix-feature-description">International Conference &amp; Exhibition on AI in Health, Safety, Security &amp; Environment</p>
+  <p class="ix-feature-date"><strong>20–22 April 2027</strong><span>Gulf Convention Centre, Kingdom of Bahrain</span></p>
+  <div class="ix-feature-actions" aria-label="Participate in AI-HSSE 2027">
+    <a class="ix-feature-action" data-feature-role="exhibitor" href="https://aihsse.com/book-a-stand.php" aria-label="Become an Exhibitor at AI-HSSE 2027">Become an Exhibitor</a>
+    <a class="ix-feature-action" data-feature-role="sponsor" href="https://aihsse.com/sponsorship-registration.php" aria-label="Become a Sponsor at AI-HSSE 2027">Become a Sponsor</a>
+    <a class="ix-feature-action" data-feature-role="delegate" href="https://aihsse.com/delegate-registration.php" aria-label="Register as a Delegate at AI-HSSE 2027">Register as a Delegate</a>
+    <a class="ix-feature-teaser" href="https://aihsse.com/images/video/AI-HSSE-LAUNCH-TEASER.mp4" aria-haspopup="dialog" aria-controls="ix-feature-video" aria-label="Play the official AI-HSSE 2027 teaser" data-event-teaser>
+      <img src="/assets/ai-hsse-event.avif" alt="" width="960" height="640" loading="lazy" decoding="async">
+      <span class="ix-feature-teaser-play" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" focusable="false"><path d="M5 2v12l9-6z" fill="currentColor"/></svg>
+        <span>Watch teaser</span>
+      </span>
+    </a>
+  </div>
+  <a class="ix-feature-details" href="https://aihsse.com/">Visit the official event website ↗</a>
+</aside>
+<dialog id="ix-feature-video" class="ix-feature-video-dialog" aria-labelledby="ix-feature-video-title">
+  <div class="ix-feature-video-header">
+    <h2 id="ix-feature-video-title">AI-HSSE 2027 official teaser</h2>
+    <form method="dialog"><button class="ixp-button ixp-outline" type="submit" autofocus>Close video</button></form>
+  </div>
+  <video aria-label="AI-HSSE 2027 official promotional video" controls playsinline muted preload="none" poster="/assets/ai-hsse-event.avif"></video>
+  <p class="ix-feature-video-fallback"><a href="https://aihsse.com/images/video/AI-HSSE-LAUNCH-TEASER.mp4">Open the official video directly</a></p>
+</dialog>
+<!-- featured-event:end -->
       <section id="participate" class="ixp-wrap ix-home-participation" data-participation aria-labelledby="ixp-participate-title">
         <p class="ixp-kicker">AI-HSSE 2027 · Participation</p>
         <h2 id="ixp-participate-title">Choose how you take part</h2>
@@ -67,21 +95,6 @@
         </div>
         <div class="ixp-more"><a class="ixp-text" href="/events/tools/">Compare sponsorship and estimate your exhibition budget</a></div>
       </section>
-      <!-- featured-event:start -->
-<aside class="ix-feature" aria-labelledby="featured-event" data-event-card>
-  <p class="ix-feature-kicker">Featured upcoming event</p>
-  <h2 id="featured-event">AI-HSSE 2027</h2>
-  <p class="ix-feature-description">International Conference &amp; Exhibition on AI in Health, Safety, Security &amp; Environment</p>
-  <p class="ix-feature-date"><strong>20–22 April 2027</strong><span>Gulf Convention Centre, Kingdom of Bahrain</span></p>
-  <div class="ix-feature-actions" aria-label="Participate in AI-HSSE 2027">
-    <a class="ix-feature-action" data-feature-role="exhibitor" href="https://aihsse.com/book-a-stand.php" aria-label="Become an Exhibitor at AI-HSSE 2027">Become an Exhibitor</a>
-    <a class="ix-feature-action" data-feature-role="sponsor" href="https://aihsse.com/sponsorship-registration.php" aria-label="Become a Sponsor at AI-HSSE 2027">Become a Sponsor</a>
-    <a class="ix-feature-action" data-feature-role="delegate" href="https://aihsse.com/delegate-registration.php" aria-label="Register as a Delegate at AI-HSSE 2027">Register as a Delegate</a>
-    <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore Event</a>
-  </div>
-  <a class="ix-feature-details" href="https://aihsse.com/">Visit the official event website ↗</a>
-</aside>
-<!-- featured-event:end -->
   </div>
 </div>
 <div id="ix-home-details"></div>
@@ -103,4 +116,5 @@
 <script src="./industry-expertise.js?v=20261114-industry-01" defer></script>
 <script src="/home-render.js?v=20261201" defer></script>
 <script src="/interactive-platform.js?v=20261201-hero-layout" defer></script>
+<script src="/homepage-event-video.js?v=20261201-official-teaser" defer></script>
 </body></html>

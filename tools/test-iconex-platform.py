@@ -61,10 +61,21 @@ hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].spli
 home_hero, event_band = hero_and_event.split('<div class="ix-home-event-band">', 1)
 assert home_hero.rstrip().endswith('</section>')
 assert '<img ' not in home_hero and 'data-photo-reel' not in home_hero
+assert 'Register Your Interest' not in home_hero
+assert all(x in home_hero for x in ['Explore Events', 'Discover Our 4D Approach'])
 assert 'id="participate"' not in home_hero and 'data-event-card' not in home_hero
-assert event_band.index('class="ix-home-event-grid"') < event_band.index('id="participate"') < event_band.index('data-event-card')
+assert event_band.index('class="ix-home-event-grid"') < event_band.index('data-event-card') < event_band.index('id="participate"')
 assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
-assert all(x in event_band for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Explore Event','20–22 April 2027','Gulf Convention Centre'])
+assert all(x in event_band for x in ['Become an Exhibitor','Become a Sponsor','Register as a Delegate','Watch teaser','20–22 April 2027','Gulf Convention Centre'])
+card = event_band.split('</aside>', 1)[0]
+assert '>Explore Event</a>' not in card
+upcoming = json.loads((root/'content/platform.json').read_text())['upcoming']
+teaser, = [v for v in home.find('a') if 'data-event-teaser' in v]
+assert teaser['href'] == upcoming['resources']['teaser']
+assert teaser['aria-controls'] in [x.get('id') for x in home.find('dialog')]
+player, = home.find('video')
+assert player['preload'] == 'none' and 'controls' in player and 'muted' in player and 'src' not in player
+assert available(player['poster'])
 assert all(available(x['href']) for x in home.find('a') if x.get('href','').startswith('/events/'))
 assert all(available(x['src']) for x in home.find('img'))
 print(f'Checked {len(pages)} pages, {len(event_cards)} event cards and {sum(len(a["photos"]) for a in albums)} gallery photographs.')

@@ -6,6 +6,7 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 event = json.loads((root / "content/featured-event.json").read_text())
+upcoming = json.loads((root / "content/platform.json").read_text())["upcoming"]
 def section(event, home=False):
     actions = []
     name = escape(event["name"])
@@ -16,8 +17,26 @@ def section(event, home=False):
             f'    <a class="ix-feature-action" data-feature-role="{escape(role, quote=True)}" '
             f'href="{escape(action["url"], quote=True)}" aria-label="{escape(label + " at " + event["name"], quote=True)}">{escape(label)}</a>'
         )
+    video_dialog = ""
     if home:
-        actions.append('    <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore Event</a>')
+        media = escape(upcoming["resources"]["teaser"], quote=True)
+        poster = escape(upcoming["image"], quote=True)
+        actions.append(f'''    <a class="ix-feature-teaser" href="{media}" aria-haspopup="dialog" aria-controls="ix-feature-video" aria-label="Play the official {name} teaser" data-event-teaser>
+      <img src="{poster}" alt="" width="{upcoming["width"]}" height="{upcoming["height"]}" loading="lazy" decoding="async">
+      <span class="ix-feature-teaser-play" aria-hidden="true">
+        <svg viewBox="0 0 16 16" width="14" height="14" focusable="false"><path d="M5 2v12l9-6z" fill="currentColor"/></svg>
+        <span>Watch teaser</span>
+      </span>
+    </a>''')
+        video_dialog = f'''
+<dialog id="ix-feature-video" class="ix-feature-video-dialog" aria-labelledby="ix-feature-video-title">
+  <div class="ix-feature-video-header">
+    <h2 id="ix-feature-video-title">{name} official teaser</h2>
+    <form method="dialog"><button class="ixp-button ixp-outline" type="submit" autofocus>Close video</button></form>
+  </div>
+  <video aria-label="{name} official promotional video" controls playsinline muted preload="none" poster="{poster}"></video>
+  <p class="ix-feature-video-fallback"><a href="{media}">Open the official video directly</a></p>
+</dialog>'''
     links = "\n".join(actions)
     description_attr = ' class="ix-feature-description"' if home else ""
     date = escape(event["date"])
@@ -33,7 +52,7 @@ def section(event, home=False):
 {links}
   </div>
   <a class="ix-feature-details" href="{escape(event["source"], quote=True)}">Visit the official event website ↗</a>
-</aside>
+</aside>{video_dialog}
 <!-- featured-event:end -->'''
 
 for path in ('index.html','events/all-events/index.html','events/upcoming-events/index.html'):
