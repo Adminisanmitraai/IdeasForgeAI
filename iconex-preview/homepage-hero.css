@@ -160,3 +160,7 @@
 .ix-feature-video-fallback { margin: 10px 0 0; }
 .ix-feature-video-fallback a { color: #374B8C; text-decoration: underline; }
 .ix-feature-video-dialog :focus-visible { outline: 2px solid #374B8C; outline-offset: 3px; }
+
+.ix-feature-video-summary { margin-top: 10px; }
+.ix-feature-video-summary summary { font-weight: 700; cursor: pointer; }
+.ix-feature-video-summary p { margin: 8px 0 0; }

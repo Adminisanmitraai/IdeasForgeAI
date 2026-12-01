@@ -78,4 +78,17 @@ assert player['preload'] == 'none' and 'controls' in player and 'muted' in playe
 assert available(player['poster'])
 assert all(available(x['href']) for x in home.find('a') if x.get('href','').startswith('/events/'))
 assert all(available(x['src']) for x in home.find('img'))
+explorer_links = [a for a in Page(explore).find('a') if a.get('href','').startswith('/events/details/')]
+assert len(explorer_links)==len(event_cards)
+names = [a.get('aria-label') for a in explorer_links]
+assert all(name and name.startswith('View event details for ') for name in names)
+assert len(set(names))==len(names)
+contact_path = root/'contact/index.html'
+contact_raw = contact_path.read_text()
+contact = Page(contact_path)
+assert len(contact.find('h1'))==1
+primary, = [a for a in contact.find('a') if 'data-primary-enquiry' in a]
+assert primary['href']=='https://iconexglobal.com/contact#contact-form'
+assert contact_raw.index('data-primary-enquiry')<contact_raw.index('id="quoteDemo"')
+assert 'Read the teaser summary' in home_html
 print(f'Checked {len(pages)} pages, {len(event_cards)} event cards and {sum(len(a["photos"]) for a in albums)} gallery photographs.')

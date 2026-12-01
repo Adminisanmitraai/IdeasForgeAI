@@ -88,3 +88,16 @@
   .contact-page .inner-hero p { font-size: clamp(15px, 4vw, 16px); }
   .contact-page .quote-form .action { font-size: 14px; }
 }
+
+/* Keep the online handoff primary and the email composer optional. */
+.contact-page .contact-email-fallback summary {
+  color: var(--contact-navy);
+  font: 700 16px/1.5 Manrope, Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.contact-page .contact-email-fallback summary:focus-visible {
+  outline: 2px solid var(--contact-navy);
+  outline-offset: 4px;
+}
+.contact-page .contact-email-fallback form { margin-top: 18px; }
+.contact-page .contact-email-fallback form[hidden] { display: none; }

@@ -1,7 +1,7 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { estimate,matches,ROLE } = require('../iconex-preview/interactive-platform.js');
+const { estimate,matches,filterURL,ROLE } = require('../iconex-preview/interactive-platform.js');
 const event={industry:'Environment',country:'Bahrain',year:2027,category:'Conference & exhibition',status:'Upcoming'};
 test('all explorer filters combine, ignore blanks, accept numbers and match case-insensitively',()=>{
   assert.equal(matches(event,{}),true);
@@ -23,4 +23,14 @@ test('all four participation roles route to the official event domain',()=>{
   assert.deepEqual(Object.keys(ROLE),['exhibitor','sponsor','delegate','partner']);
   const paths = ['book-a-stand.php','sponsorship-registration.php','delegate-registration.php','sponsorship-registration.php'];
   Object.values(ROLE).forEach((item,i)=>assert.equal(item.href,'https://aihsse.com/'+paths[i]));
+});
+
+test('shareable explorer filters preserve unrelated campaign params and fragments',()=>{
+  const result=filterURL('https://example.test/events/explore/?country=India&year=2023&utm_source=mail#results',{country:'Bahrain',category:'Conference & exhibition'});
+  assert.equal(result.searchParams.get('country'),'Bahrain');
+  assert.equal(result.searchParams.get('category'),'Conference & exhibition');
+  assert.equal(result.searchParams.has('year'),false);
+  assert.equal(result.searchParams.get('utm_source'),'mail');
+  assert.equal(result.hash,'#results');
+  assert.equal(filterURL(result.href,{}).search,'?utm_source=mail');
 });

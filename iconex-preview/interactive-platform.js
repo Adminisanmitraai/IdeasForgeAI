@@ -2,12 +2,20 @@
   'use strict';
   const model = factory();
   if (typeof module === 'object' && module.exports) module.exports = model;
-  else model.mount(root.document, root.location);
+  else model.mount(root.document, root.location, root.history, root);
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
   const FIELDS = ['status','industry','country','year','category'];
   const cmp = (value, requested) => !requested || String(value || '').toLowerCase() === String(requested).toLowerCase();
   const matches = (event, filters) => FIELDS.every(key => cmp(event[key],filters[key]));
+  const filterURL = (href, filters) => {
+    const url = new URL(href);
+    for (const key of FIELDS) {
+      if (filters[key]) url.searchParams.set(key, filters[key]);
+      else url.searchParams.delete(key);
+    }
+    return url;
+  };
   const estimate = ({area,rate,other=0,contingency=0}) => {
     const vals=[area,rate,other,contingency].map(Number);
     if (!vals.every(Number.isFinite)) throw new Error('Enter valid amounts.');
@@ -22,17 +30,10 @@
     delegate:{title:'Senior Delegate',body:'Explore the official conference overview and complete the event’s delegate registration form.',label:'Open delegate registration',href:'https://aihsse.com/delegate-registration.php'},
     partner:{title:'Strategic Partner',body:'Discuss strategic partnership objectives with the event team. Choose the strategic tier or describe your needs on the official form.',label:'Open the partnership enquiry form',href:'https://aihsse.com/sponsorship-registration.php'}
   };
-  function mount(doc,location) {
+  function mount(doc,location,history,view) {
     const filters=doc.querySelector('[data-event-filters]');
     if (filters) {
       filters.hidden=false;
-      const params=new URLSearchParams(location.search);
-      for (const key of FIELDS) {
-        const requested=params.get(key);
-        const field=filters.elements.namedItem(key);
-        const option=[...field.options].find(x=>requested&&cmp(x.value,requested));
-        if (option) field.value=option.value;
-      }
       const events=[...doc.querySelectorAll('.ixp-event')], counter=doc.querySelector('[data-event-count]'), empty=doc.querySelector('[data-event-empty]');
       const apply=()=>{
         const inputs=Object.fromEntries(new FormData(filters));
@@ -40,11 +41,27 @@
         events.forEach(ev=>{const yes=matches(ev.dataset,inputs);ev.hidden=!yes;visible+=Number(yes)});
         counter.textContent=visible+' of '+events.length+' events';
         empty.hidden=visible>0;
+        return inputs;
       };
-      filters.addEventListener('change',apply);
-      filters.addEventListener('reset',()=>requestAnimationFrame(apply));
-      filters.addEventListener('submit',e=>e.preventDefault());
-      apply();
+      const readURL=()=>{
+        const params=new URLSearchParams(location.search);
+        for (const key of FIELDS) {
+          const requested=params.get(key);
+          const field=filters.elements.namedItem(key);
+          const option=[...field.options].find(x=>requested&&cmp(x.value,requested));
+          field.value=option?.value || '';
+        }
+        apply();
+      };
+      const syncURL=()=>{
+        const url=filterURL(location.href,apply());
+        if (url.href!==location.href) history.pushState(history.state,'',url.href);
+      };
+      filters.addEventListener('change',syncURL);
+      filters.addEventListener('reset',()=>view.requestAnimationFrame(syncURL));
+      filters.addEventListener('submit',e=>{e.preventDefault();syncURL()});
+      view.addEventListener('popstate',readURL);
+      readURL();
     }
     const budget=doc.querySelector('[data-exhibition-budget]');
     if (budget) {
@@ -82,11 +99,20 @@
         participation.querySelector('[data-role-title]').textContent=route.title;
         participation.querySelector('[data-role-body]').textContent=route.body;
         target.textContent=route.label;
+        target.dataset.enquiryRole=key;
         target.href=formLinks.get(key==='partner'?'sponsor':key)||route.href;
       }
       buttons.forEach(button=>{button.hidden=false;button.addEventListener('click',()=>show(button.dataset.roleChoice));});
       show('exhibitor');
+      doc.addEventListener('click',event=>{
+        const link=event.target.closest('a[data-feature-role],a[data-role-link]');
+        const role=link?.dataset.featureRole || link?.dataset.enquiryRole;
+        if (!Object.hasOwn(ROLE,role)) return;
+        doc.dispatchEvent(new view.CustomEvent('iconex:enquiry-intent',{
+          detail:{role,placement:link.hasAttribute('data-feature-role')?'featured-event':'participation'}
+        }));
+      });
     }
   }
-  return {mount,matches,estimate,ROLE};
+  return {mount,matches,filterURL,estimate,ROLE};
 });

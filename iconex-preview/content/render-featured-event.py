@@ -35,6 +35,11 @@ def section(event, home=False):
     <form method="dialog"><button class="ixp-button ixp-outline" type="submit" autofocus>Close video</button></form>
   </div>
   <video aria-label="{name} official promotional video" controls playsinline muted preload="none" poster="{poster}"></video>
+  <details class="ix-feature-video-summary">
+    <summary>Read the teaser summary</summary>
+    <p>The teaser shows artificial intelligence applied to health, safety, security and the environment. Scenes of industrial work, healthcare and environmental monitoring give way to conference footage and the Bahrain skyline.</p>
+    <p>{name} is an international conference and exhibition on AI in health, safety, security and environment. The event takes place on {escape(event["date"])} at {escape(event["venue"])}.</p>
+  </details>
   <p class="ix-feature-video-fallback"><a href="{media}">Open the official video directly</a></p>
 </dialog>'''
     links = "\n".join(actions)
