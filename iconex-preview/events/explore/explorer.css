@@ -1,0 +1,143 @@
+/* Event Explorer only. Shared navigation, cards on other pages, and tools are unchanged. */
+.ixe-explorer {
+  width: min(1200px, calc(100% - clamp(32px, 7vw, 80px)));
+  padding-block: clamp(34px, 5.5vw, 72px) clamp(52px, 7vw, 92px);
+}
+.ixe-explorer-intro { margin-bottom: clamp(22px, 3.2vw, 38px); }
+.ixe-explorer-intro .ixp-kicker { margin: 0 0 10px; }
+.ixe-explorer-intro h1 {
+  margin: 0 0 14px;
+  font-size: clamp(38px, 5.4vw, 62px);
+  line-height: 1.1;
+}
+.ixe-explorer-intro .ixp-intro {
+  max-width: 62ch;
+  margin: 0;
+  font-size: clamp(16px, 1.65vw, 19px);
+  line-height: 1.6;
+}
+
+.ixe-explorer .ixe-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 14px 12px;
+  margin: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--ixp-rule);
+  border-radius: 14px;
+  background: rgba(55, 75, 140, .045);
+}
+.ixe-filter-panel label { min-width: 0; gap: 6px; }
+.ixe-filter-panel :is(select, button) {
+  width: 100%;
+  min-height: 46px;
+  height: 46px;
+}
+.ixe-filter-panel select { font-weight: 600; border-color: rgba(55, 75, 140, .58); }
+.ixe-filter-panel button { white-space: nowrap; }
+.ixe-explorer .ixe-results-count {
+  min-height: 1.5em;
+  margin: clamp(16px, 2.3vw, 26px) 0 12px;
+  color: var(--ixp-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.ixe-results-count:empty { display: none; }
+.ixe-explorer .ixe-empty {
+  padding: clamp(24px, 5vw, 60px) 18px;
+  border: 1px solid var(--ixp-rule);
+  border-radius: 14px;
+  background: rgba(55, 75, 140, .045);
+  text-align: center;
+}
+.ixe-empty h2 { font-size: clamp(24px, 3vw, 32px); }
+.ixe-empty p { margin-bottom: 16px; }
+.ixe-explorer .ixe-results {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.2vw, 26px);
+  align-items: stretch;
+}
+
+.ixe-explorer .ixp-event {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(55, 75, 140, .075);
+}
+.ixe-explorer .ixp-event img {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.ixe-explorer .ixe-event-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(17px, 2vw, 24px);
+}
+.ixe-event-classification {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.ixe-event-badge {
+  justify-self: start;
+  padding: 4px 9px;
+  border: 1px solid rgba(55, 75, 140, .24);
+  border-radius: 999px;
+  background: rgba(55, 75, 140, .07);
+  color: var(--ixp-ink);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ixe-event-category { font-size: 13px; line-height: 1.3; font-weight: 700; }
+.ixe-explorer .ixp-event[data-status="Upcoming"] .ixe-event-badge {
+  border-color: var(--ixp-ink);
+  background: var(--ixp-ink);
+  color: #FFFFFF;
+}
+.ixe-explorer .ixe-event-body h2 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 2.15vw, 26px);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.ixe-explorer .ixe-event-meta {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.ixe-explorer .ixe-event-description { margin: 0; font-size: 15px; line-height: 1.55; }
+.ixe-event-cta { margin-top: auto; padding-top: 20px; }
+.ixe-event-link { min-width: 156px; }
+.ixe-explorer .ixe-related { margin: clamp(24px, 4vw, 40px) 0 0; gap: 10px; }
+
+@media (max-width: 319px) {
+  .ixe-explorer .ixe-filter-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 640px) {
+  .ixe-explorer .ixe-filter-panel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ixe-explorer .ixe-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+  .ixe-explorer .ixe-event-body h2 { min-height: 2.36em; }
+  .ixe-explorer .ixe-event-meta { min-height: 3em; }
+}
+@media (min-width: 1000px) {
+  .ixe-explorer .ixe-results { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1060px) {
+  .ixe-explorer .ixe-filter-panel { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ixe-explorer .ixp-event { transition: border-color .18s ease, box-shadow .18s ease; }
+  .ixe-explorer .ixp-event:is(:hover, :focus-within) { box-shadow: 0 9px 24px rgba(55, 75, 140, .14); }
+}

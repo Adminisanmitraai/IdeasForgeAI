@@ -53,17 +53,26 @@ def image(row, eager=False):
     return f'<img src="{url(row["image"])}" alt="{e(row.get("image_alt",""))}" width="{int(row["width"])}" height="{int(row["height"])}" {"fetchpriority=\"high\"" if eager else "loading=\"lazy\""} decoding="async">'
 def card(row):
     label=' · '.join(x for x in (row['date'],row.get('venue')) if x)
+    details=a('/events/details/'+row['slug']+'/', 'View event details',
+              cls='ixp-button ixe-event-link', accessible_label='View event details for '+row['title'])
     return f'''<article class="ixp-card ixp-event" data-status="{e(row['status'])}" data-country="{e(row.get('country',''))}" data-year="{e(str(row['year']))}" data-industry="{e(row['industry'])}" data-category="{e(row['category'])}">
-{image(row)}<div class="ixp-body"><p class="ixp-kicker">{e(row['status'])} · {e(row['category'])}</p><h2>{e(row['title'])}</h2>
-<p>{e(label)}</p><p>{e(row['description'])}</p>{a('/events/details/'+row['slug']+'/', 'View event details',accessible_label='View event details for '+row['title'])}</div></article>'''
-def shell(title,description,body,script_version="20261201-interactive"):
+  {image(row)}
+  <div class="ixp-body ixe-event-body">
+    <div class="ixe-event-classification"><span class="ixe-event-badge">{e(row['status'])}</span><span class="ixe-event-category">{e(row['category'])}</span></div>
+    <h2>{e(row['title'])}</h2>
+    <p class="ixe-event-meta">{e(label)}</p>
+    <p class="ixe-event-description">{e(row['description'])}</p>
+    <div class="ixe-event-cta">{details}</div>
+  </div>
+</article>'''
+def shell(title,description,body,script_version="20261201-interactive", extra_styles=""):
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="description" content="{e(description)}"><meta name="theme-color" content="#374B8C">
 <title>{e(title)} | iCONEX</title><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-interactive">
-<script defer src="/shared-chrome.js?v=explorer-nav-20261201"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
+{extra_styles}<script defer src="/shared-chrome.js?v=explorer-nav-20261201"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
 </head><body class="ixp-page"><a class="ixp-skip" href="#main">Skip to content</a><div id="ix-shared-header"></div>
 <main id="main" tabindex="-1">{body}</main><div id="ix-shared-footer"></div></body></html>\n'''
 def filters(rows):
@@ -71,7 +80,7 @@ def filters(rows):
     for name,key in [('Status','status'),('Industry','industry'),('Country','country'),('Year','year'),('Event category','category')]:
         options = sorted({str(x.get(key,'')) for x in rows if x.get(key)}, reverse=key=='year')
         parts.append(f'<label>{name}<select name="{key}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in options)+'</select></label>')
-    return '<form class="ixp-filter-form" data-event-filters hidden>'+''.join(parts)+'<button type="reset" class="ixp-button ixp-outline">Clear filters</button></form>'
+    return '<form class="ixp-filter-form ixe-filter-panel" data-event-filters aria-label="Filter events" aria-controls="ixe-results" hidden>'+''.join(parts)+'<button type="reset" class="ixp-button ixp-outline">Clear filters</button></form>'
 def detail(row,settings):
     intro=r'<p class="ixp-kicker">'+e(row['status']+' · '+row['category'])+'</p>'
     links=[a(x['url'],x['label']) for x in row.get('actions',[])]
@@ -112,9 +121,24 @@ def build():
         path=root/'events/details'/row['slug']/'index.html'; path.parent.mkdir(parents=True,exist_ok=True)
         path.write_text(shell(row['title'],row['description'],detail(row,s)))
     rows.sort(key=lambda x:(x['status']!='Upcoming',-int(x['year']),x['title']))
-    explorer=f'''<div class="ixp-wrap ixp-section"><p class="ixp-kicker">Find your next event</p><h1>Event Explorer</h1><p class="ixp-intro">Explore a selection of confirmed upcoming events and the iCONEX event archive. Locations appear where verified.</p>
-{filters(rows)}<p role="status" data-event-count></p><p data-event-empty hidden>No events match these filters. Try clearing one or more selections.</p><div class="ixp-grid">{''.join(map(card,rows))}</div><p class="ixp-more">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}{a('/events/tools/','Explore event planning tools','ixp-button ixp-outline')}</p></div>'''
-    (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-share-filters'))
+    explorer=f'''<div class="ixp-wrap ixp-section ixe-explorer">
+  <header class="ixe-explorer-intro">
+    <p class="ixp-kicker">Find your next event</p>
+    <h1>Event Explorer</h1>
+    <p class="ixp-intro">Explore a selection of confirmed upcoming events and the iCONEX event archive. Locations appear where verified.</p>
+  </header>
+  {filters(rows)}
+  <p class="ixe-results-count" role="status" data-event-count></p>
+  <section class="ixe-empty" data-event-empty aria-labelledby="ixe-empty-title" hidden>
+    <h2 id="ixe-empty-title">No matching events</h2>
+    <p>No events match these filters. Try clearing one or more selections.</p>
+    <button type="button" class="ixp-button ixp-outline" data-event-clear>Clear filters</button>
+  </section>
+  <div class="ixp-grid ixe-results" id="ixe-results">{''.join(map(card,rows))}</div>
+  <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}{a('/events/tools/','Explore event planning tools','ixp-button ixp-outline')}</p>
+</div>'''
+    explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261201-aligned-grid">\n'
+    (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-explorer-clear',extra_styles=explorer_styles))
     data='\n'.join(f'<option value="{e(x["name"])}">{e(x["name"])}</option>' for x in s['sponsorship'])
     tiers=''.join(f'<article class="ixp-card ixp-body" data-package="{e(x["name"])}"><h3>{e(x["name"])}</h3><p>Approx. exhibition space <strong>{e(x["space"])}</strong></p><p>Conference registrations <strong>{int(x["passes"])}</strong></p><p>VIP invitations <strong>{int(x["vip"])}</strong></p></article>' for x in s['sponsorship'])
     tools=f'''<div class="ixp-wrap ixp-section"><p class="ixp-kicker">Plan your participation</p><h1>Event planning tools</h1><p class="ixp-intro">Compare published AI-HSSE sponsorship benefits or model your own exhibition budget.</p>

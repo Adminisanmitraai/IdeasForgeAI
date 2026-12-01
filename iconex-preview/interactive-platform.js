@@ -59,6 +59,10 @@
       };
       filters.addEventListener('change',syncURL);
       filters.addEventListener('reset',()=>view.requestAnimationFrame(syncURL));
+      empty.querySelector('[data-event-clear]')?.addEventListener('click',()=>{
+        filters.reset();
+        filters.querySelector('button[type="reset"]')?.focus();
+      });
       filters.addEventListener('submit',e=>{e.preventDefault();syncURL()});
       view.addEventListener('popstate',readURL);
       readURL();
