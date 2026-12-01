@@ -52,9 +52,9 @@ def section(event, home=False):
     action_class = 'ix-feature-actions ix-home-card-ctas' if home else 'ix-feature-actions'
     footer_open = '<div class="ix-home-card-meta">\n' if home else ''
     footer_close = '\n</div>' if home else ''
-    # Homepage banner is a still from the official teaser, not an event attendance photo.
-    home_image = ('  <img class="ix-feature-home-image" src="/assets/ai-hsse-home-feature.webp" '
-                  'alt="AI presentation scene from the official AI-HSSE teaser" width="960" height="250" '
+    # Homepage artwork is the official event hero poster from https://aihsse.com/images/webp/ai_hsse_banner.webp.
+    home_image = ('  <img class="ix-feature-home-image" src="/assets/ai-hsse-2027-official-banner.webp" '
+                  'alt="AI-HSSE 2027 artwork showing digital healthcare, industrial safety, cybersecurity and environmental monitoring" width="960" height="407" '
                   'loading="lazy" decoding="async">\n') if home else ''
     detail_path = escape(f'/events/details/{upcoming["slug"]}/', quote=True)
     internal_details = (f'  <a class="ix-feature-details ix-feature-internal-details" href="{detail_path}" '
