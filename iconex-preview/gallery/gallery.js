@@ -31,10 +31,7 @@
         '</div><div class="ixga-card-copy">' + datePill(a.date.toUpperCase()) + '<h2>' + escape(a.name) + '</h2>' +
         (a.location ? '<p>' + escape(a.location) + '</p>' : '') +
         '<span class="ixga-album-action">Explore Gallery <span aria-hidden="true">↗</span></span></div></a>').join('') +
-      '</div></section><section class="ixga-wrap ixga-main ixga-video" aria-labelledby="ixga-video-title">' +
-      '<p class="ixga-eyebrow">OFFICIAL EVENT PREVIEW</p><h2 id="ixga-video-title">AI-HSSE 2027 launch teaser</h2>' +
-      '<p>This preview is from the official event website. The photographs above are from past iCONEX events.</p>' +
-      '<div class="ixga-filters"><a class="ixga-filter" href="https://aihsse.com/images/video/AI-HSSE-LAUNCH-TEASER.mp4">Watch the official teaser ↗</a><a class="ixga-filter" href="/events/explore/">Explore the events</a></div></section>';
+      '</div></section>';
     const buttons = main.querySelectorAll('[data-year]');
     buttons.forEach(button => button.addEventListener('click', () => {
       const year = button.dataset.year;
