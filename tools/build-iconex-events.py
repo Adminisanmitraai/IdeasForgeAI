@@ -136,7 +136,7 @@ def build():
     <button type="button" class="ixp-button ixp-outline" data-event-clear>Clear filters</button>
   </section>
   <div class="ixp-grid ixe-results" id="ixe-results">{''.join(map(card,rows))}</div>
-  <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}{a('/events/tools/','Estimate your exhibition budget','ixp-button ixp-outline')}</p>
+  <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}</p>
 </div>'''
     explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261201-aligned-grid">\n'
     (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-explorer-clear',extra_styles=explorer_styles))
