@@ -1,0 +1,12 @@
+{
+  "name": "AI-HSSE 2027",
+  "description": "International Conference & Exhibition on AI in Health, Safety, Security & Environment",
+  "date": "20–22 April 2027",
+  "venue": "Gulf Convention Centre, Kingdom of Bahrain",
+  "source": "https://aihsse.com/",
+  "actions": [
+    {"label":"Exhibit","url":"https://aihsse.com/book-a-stand.php"},
+    {"label":"Sponsor","url":"https://aihsse.com/sponsorship-registration.php"},
+    {"label":"Attend","url":"https://aihsse.com/delegate-registration.php"}
+  ]
+}
