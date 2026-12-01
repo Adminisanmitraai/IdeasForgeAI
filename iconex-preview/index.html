@@ -18,8 +18,9 @@
 <link rel="stylesheet" href="./corporate-light.css?v=step2-brand-20261124">
 <link rel="stylesheet" href="/shared-hero-backdrop.css?v=step2-20261124">
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
-<link rel="stylesheet" href="/featured-event.css?v=20261201">
-<link rel="stylesheet" href="/interactive-platform.css?v=20261201-interactive">
+<link rel="stylesheet" href="/featured-event.css?v=20261201-hero-layout">
+<link rel="stylesheet" href="/interactive-platform.css?v=20261201-hero-layout">
+<link rel="stylesheet" href="/homepage-hero.css?v=20261201-hero-layout">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <script src="/shared-chrome.js?v=event-explorer-20261201" defer></script>
 </head><body>
@@ -27,7 +28,7 @@
 <div id="ix-shared-header"><noscript><nav class="ix-site-fallback" aria-label="Site navigation"><a href="/">Home</a><a href="/about">About</a><a href="/events/explore/">Explore Events</a><a href="/gallery/">Gallery</a><a href="/career">Career</a><a href="/contact">Contact Us</a></nav></noscript></div>
 <main id="main" tabindex="-1">
 <section id="iconex-mission-hero" class="ix-mission-hero ix-new-home-hero" aria-labelledby="ix-mission-title">
-  <div class="ix-mission-content ix-home-hero-layout">
+  <div class="ix-mission-content">
     <div class="ix-home-hero-copy">
       <p class="ix-mission-badge">WE BELIEVE IN THE 3 I'S — INSPIRE, INNOVATE &amp; IMPLEMENT</p>
       <h1 id="ix-mission-title" class="ix-mission-title">Connecting Businesses<br> Creating Opportunities</h1>
@@ -38,68 +39,48 @@
         <a class="ix-mission-button ix-mission-secondary" href="#methodology">Discover Our 4D Approach <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-        <div class="ixp-hero-media">
-    <section class="ixp-reel" data-photo-reel aria-label="Photographs from past iCONEX events">
-      <figure data-reel-frame>
-        <img src="/images/gallery/ghse-september-2019/cover.webp" width="900" height="600" alt="Historic GHSE event photograph" fetchpriority="high" decoding="async">
-        <figcaption><a href="/gallery/ghse-september-2019/">GHSE · Bahrain, September 2019</a></figcaption>
-      </figure>
-      <figure data-reel-frame hidden>
-        <img src="/images/gallery/global-hse-may-2022/cover.webp" width="900" height="600" alt="Historic Global HSE event photograph" loading="lazy" decoding="async">
-        <figcaption><a href="/gallery/global-hse-may-2022/">Global HSE · Oman, May 2022</a></figcaption>
-      </figure>
-      <figure data-reel-frame hidden>
-        <img src="/images/gallery/gdec-july-2023/cover.webp" width="1000" height="667" alt="Historic GDEC event photograph" loading="lazy" decoding="async">
-        <figcaption><a href="/gallery/gdec-july-2023/">GDEC · Greater Noida, July 2023</a></figcaption>
-      </figure>
-      <div class="ixp-reel-footer" data-reel-controls hidden>
-        <span role="status" data-reel-status>Photograph 1 of 3</span>
-        <div class="ixp-reel-controls">
-          <button type="button" class="ixp-button ixp-outline" data-step="-1" aria-label="Previous photograph">‹</button>
-          <button type="button" class="ixp-button ixp-outline" data-step="1" aria-label="Next photograph">›</button>
+    <div class="ix-home-event-grid">
+      <section id="participate" class="ixp-wrap ix-home-participation" data-participation aria-labelledby="ixp-participate-title">
+        <p class="ixp-kicker">AI-HSSE 2027 · Participation</p>
+        <h2 id="ixp-participate-title">Choose how you take part</h2>
+        <p class="ixp-intro">Showcase a solution, build a partnership or meet peers in Bahrain. Choose your role to find the right information and official event form.</p>
+        <div class="ixp-role-actions" role="group" aria-label="Choose a participation type">
+          <button type="button" class="ixp-button" data-role-choice="exhibitor" aria-pressed="true" aria-controls="ixp-role-info" hidden>Exhibitor</button>
+          <button type="button" class="ixp-button" data-role-choice="sponsor" aria-pressed="false" aria-controls="ixp-role-info" hidden>Corporate Sponsor</button>
+          <button type="button" class="ixp-button" data-role-choice="delegate" aria-pressed="false" aria-controls="ixp-role-info" hidden>Senior Delegate</button>
+          <button type="button" class="ixp-button" data-role-choice="partner" aria-pressed="false" aria-controls="ixp-role-info" hidden>Strategic Partner</button>
         </div>
-      </div>
-    </section>
-    <!-- featured-event:start -->
+        <div class="ixp-note" id="ixp-role-info">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 data-role-title>Exhibitor</h3>
+            <p data-role-body>Showcase your products or technology. Contact the exhibition team for current stands, sizes and the floor plan.</p>
+          </div>
+          <div class="ixp-actions">
+            <a class="ixp-button" data-role-link href="https://aihsse.com/book-a-stand.php">Open the exhibitor enquiry form</a>
+            <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore AI-HSSE 2027</a>
+          </div>
+          <p class="ixp-disclosure">Enquiry and registration information is submitted on the official event website.</p>
+          <noscript><p><a class="ixp-text" data-role-fallback-sponsor href="https://aihsse.com/sponsorship-registration.php">Sponsor or partner enquiries</a> · <a class="ixp-text" data-role-fallback-delegate href="https://aihsse.com/delegate-registration.php">Delegate registration</a></p></noscript>
+        </div>
+        <div class="ixp-more"><a class="ixp-text" href="/events/tools/">Compare sponsorship and estimate your exhibition budget</a></div>
+      </section>
+      <!-- featured-event:start -->
 <aside class="ix-feature" aria-labelledby="featured-event" data-event-card>
   <p class="ix-feature-kicker">Featured upcoming event</p>
   <h2 id="featured-event">AI-HSSE 2027</h2>
-  <p>International Conference &amp; Exhibition on AI in Health, Safety, Security &amp; Environment</p>
-  <p class="ix-feature-date">20–22 April 2027 · Gulf Convention Centre, Kingdom of Bahrain</p>
+  <p class="ix-feature-description">International Conference &amp; Exhibition on AI in Health, Safety, Security &amp; Environment</p>
+  <p class="ix-feature-date"><strong>20–22 April 2027</strong><span>Gulf Convention Centre, Kingdom of Bahrain</span></p>
   <div class="ix-feature-actions" aria-label="Participate in AI-HSSE 2027">
     <a class="ix-feature-action" data-feature-role="exhibitor" href="https://aihsse.com/book-a-stand.php" aria-label="Become an Exhibitor at AI-HSSE 2027">Become an Exhibitor</a>
     <a class="ix-feature-action" data-feature-role="sponsor" href="https://aihsse.com/sponsorship-registration.php" aria-label="Become a Sponsor at AI-HSSE 2027">Become a Sponsor</a>
-    <a class="ix-feature-action" data-feature-role="delegate" href="https://aihsse.com/delegate-registration.php" aria-label="Attend at AI-HSSE 2027">Attend</a>
+    <a class="ix-feature-action" data-feature-role="delegate" href="https://aihsse.com/delegate-registration.php" aria-label="Register as a Delegate at AI-HSSE 2027">Register as a Delegate</a>
+    <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore Event</a>
   </div>
   <a class="ix-feature-details" href="https://aihsse.com/">Visit the official event website ↗</a>
 </aside>
 <!-- featured-event:end -->
     </div>
   </div>
-</section>
-<section id="participate" class="ixp-wrap ixp-section" data-participation aria-labelledby="ixp-participate-title">
-  <p class="ixp-kicker">AI-HSSE 2027 · Participation</p>
-  <h2 id="ixp-participate-title">Choose how you take part</h2>
-  <p class="ixp-intro">Showcase a solution, build a partnership or meet peers in Bahrain. Choose your role to find the right information and official event form.</p>
-  <div class="ixp-role-actions" role="group" aria-label="Choose a participation type">
-    <button type="button" class="ixp-button" data-role-choice="exhibitor" aria-pressed="true" aria-controls="ixp-role-info" hidden>Exhibitor</button>
-    <button type="button" class="ixp-button" data-role-choice="sponsor" aria-pressed="false" aria-controls="ixp-role-info" hidden>Corporate Sponsor</button>
-    <button type="button" class="ixp-button" data-role-choice="delegate" aria-pressed="false" aria-controls="ixp-role-info" hidden>Senior Delegate</button>
-    <button type="button" class="ixp-button" data-role-choice="partner" aria-pressed="false" aria-controls="ixp-role-info" hidden>Strategic Partner</button>
-  </div>
-  <div class="ixp-note" id="ixp-role-info">
-    <div aria-live="polite" aria-atomic="true">
-      <h3 data-role-title>Exhibitor</h3>
-      <p data-role-body>Showcase your products or technology. Contact the exhibition team for current stands, sizes and the floor plan.</p>
-    </div>
-    <div class="ixp-actions">
-      <a class="ixp-button" data-role-link href="https://aihsse.com/book-a-stand.php">Open the exhibitor enquiry form</a>
-      <a class="ixp-button ixp-outline" href="/events/details/ai-hsse-2027/">Explore AI-HSSE 2027</a>
-    </div>
-    <p class="ixp-disclosure">Enquiry and registration information is submitted on the official event website.</p>
-    <noscript><p><a class="ixp-text" data-role-fallback-sponsor href="https://aihsse.com/sponsorship-registration.php">Sponsor or partner enquiries</a> · <a class="ixp-text" data-role-fallback-delegate href="https://aihsse.com/delegate-registration.php">Delegate registration</a></p></noscript>
-  </div>
-  <div class="ixp-more"><a class="ixp-text" href="/events/tools/">Compare sponsorship and estimate your exhibition budget</a></div>
 </section>
 <div id="ix-home-details"></div>
 </main>
@@ -119,5 +100,5 @@
 <script src="./global-markets.js?v=20261201-event-map" defer></script>
 <script src="./industry-expertise.js?v=20261114-industry-01" defer></script>
 <script src="/home-render.js?v=20261201" defer></script>
-<script src="/interactive-platform.js?v=20261201-interactive" defer></script>
+<script src="/interactive-platform.js?v=20261201-hero-layout" defer></script>
 </body></html>

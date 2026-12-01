@@ -23,9 +23,6 @@
 .ix-feature-actions .ix-feature-action:hover, .ix-project-action:hover { background:#FFFFFF; color:#374B8C; }
 .ix-feature a:focus-visible, .ix-project-action:focus-visible { outline:3px solid #374B8C; outline-offset:3px; }
 .ix-feature .ix-feature-details { display:inline-block; margin-top:1rem; color:#374B8C; text-decoration:underline; text-underline-offset:3px; }
-#iconex-mission-hero .ix-home-hero-layout {
-  display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(20px,4vw,54px); align-items:center;
-}
 #iconex-mission-hero .ix-home-hero-copy .ix-mission-title { text-wrap:balance; }
 #iconex-mission-hero .ix-mission-actions { gap:12px; }
 #methodology,#global-markets { scroll-margin-top:100px; }
@@ -36,8 +33,6 @@
 .ix-directory-links a, .ix-site-fallback a { color:#374B8C; text-decoration:underline; text-underline-offset:3px; }
 .ix-site-fallback { display:flex; flex-wrap:wrap; gap:.75rem 1.35rem; padding:16px 24px; background:#FFFFFF; font-family:Manrope,Inter,Arial,sans-serif; }
 @media (max-width: 800px) {
-  #iconex-mission-hero .ix-home-hero-layout { grid-template-columns:1fr; gap:28px; }
-  .ix-home-hero-layout .ix-feature { width:100%; max-width:620px; }
   #iconex-mission-hero.ix-new-home-hero { min-height:0; padding-block:44px 48px; }
 }
 .ixec-hero .ix-execute-cta { margin:22px 0 0; }

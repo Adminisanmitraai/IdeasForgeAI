@@ -1,0 +1,72 @@
+/* Homepage-only layout for the existing participation panel and event teaser. */
+#iconex-mission-hero.ix-new-home-hero {
+  min-height: 0;
+  padding: clamp(38px, 6vw, 84px) clamp(16px, 5vw, 104px) clamp(42px, 5.8vw, 84px);
+}
+
+.ix-home-event-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(24px, 3.6vw, 48px);
+}
+
+.ix-home-event-grid > :is(.ix-home-participation, .ix-feature) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid rgba(55, 75, 140, .23);
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 12px 32px rgba(55, 75, 140, .08);
+}
+
+.ix-home-participation { scroll-margin-top: 92px; }
+.ix-home-participation h2 { font-size: clamp(27px, 3vw, 40px); }
+.ix-home-participation .ixp-intro { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; }
+.ix-home-participation .ixp-role-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 8px 14px;
+}
+.ix-home-participation .ixp-role-actions .ixp-button { padding-inline: 8px; }
+.ix-home-participation .ixp-note { padding: clamp(14px, 2vw, 22px); }
+.ix-home-participation .ixp-more { margin-top: auto; padding-top: 14px; }
+
+.ix-home-event-grid .ix-feature h2 { font-size: clamp(34px, 4.1vw, 56px); }
+.ix-home-event-grid .ix-feature .ix-feature-description { font-size: clamp(16px, 1.5vw, 19px); }
+.ix-home-event-grid .ix-feature .ix-feature-date {
+  padding: 14px 16px;
+  border: 1px solid rgba(55, 75, 140, .18);
+  border-radius: 10px;
+  background: rgba(55, 75, 140, .06);
+}
+.ix-home-event-grid .ix-feature-date strong,
+.ix-home-event-grid .ix-feature-date span { display: block; }
+.ix-home-event-grid .ix-feature-date strong { font-size: 17px; }
+.ix-home-event-grid .ix-feature-date span { margin-top: 3px; font-size: 14px; font-weight: 600; }
+.ix-home-event-grid .ix-feature-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+}
+.ix-home-event-grid .ix-feature-actions :is(.ix-feature-action, .ixp-button) { padding-inline: 8px; }
+.ix-home-event-grid .ix-feature-details { align-self: flex-start; }
+
+@media (min-width: 1160px) {
+  .ix-home-participation .ixp-role-actions { display: flex; }
+  .ix-home-participation .ixp-role-actions .ixp-button { flex: 1 1 auto; }
+}
+@media (max-width: 719px) {
+  .ix-home-event-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 360px) {
+  .ix-home-event-grid .ix-feature-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ix-home-event-grid .ix-feature-action { transition: color .18s ease, background-color .18s ease; }
+}

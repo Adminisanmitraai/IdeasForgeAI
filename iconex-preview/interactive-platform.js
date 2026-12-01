@@ -87,19 +87,6 @@
       buttons.forEach(button=>{button.hidden=false;button.addEventListener('click',()=>show(button.dataset.roleChoice));});
       show('exhibitor');
     }
-    const reel=doc.querySelector('[data-photo-reel]');
-    if (reel) {
-      const frames=[...reel.querySelectorAll('[data-reel-frame]')];let at=0;
-      const controls=reel.querySelector('[data-reel-controls]');
-      if (frames.length>1) controls.hidden=false;
-      controls.addEventListener('click',e=>{
-        const button=e.target.closest('[data-step]');
-        if(!button)return;
-        at=(at+Number(button.dataset.step)+frames.length)%frames.length;
-        frames.forEach((frame,n)=>{frame.hidden=n!==at;frame.classList.toggle('ixp-fade',n===at)});
-        reel.querySelector('[data-reel-status]').textContent='Photograph '+(at+1)+' of '+frames.length;
-      });
-    }
   }
   return {mount,matches,estimate,ROLE};
 });
