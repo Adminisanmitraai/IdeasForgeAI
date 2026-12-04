@@ -3,18 +3,14 @@
 (function () {
   "use strict";
   const explorerPath = "/events/explore/";
-  const labels = [
+  const quickLinks = [
     ["Home", "/"],
-    ["About Us", "/about"],
-    ["Event Explorer", explorerPath],
-    ["iCONEX Create", "/events/iconex-create"],
-    ["iCONEX Execute", "/events/iconex-execute"],
-    ["iCONEX Digital", "/events/iconex-digital"],
-    ["iCONEX Films", "/events/iconex-films"],
+    ["About", "/about"],
+    ["Our Events", explorerPath],
     ["Our Work", "/gallery"],
     ["Global Presence", "/global-presence"],
     ["Career", "/career"],
-    ["Contact Us", "/contact"]
+    ["Contact", "/contact"]
   ];
   const descriptions = {
     "/": ["iCONEX | International Exhibitions, Conferences & Business Events", "iCONEX connects industries, governments and businesses through international conferences, exhibitions, summits and business events."],
@@ -73,7 +69,7 @@
         '<li><a href="/gallery" data-ix-route>Our Work</a></li><li><a href="/global-presence" data-ix-route>Global Presence</a></li>' +
       '</ul></nav><div class="ix-drawer-bottom"><a class="ix-contact" href="/contact" data-ix-route>Contact <span aria-hidden="true">↗</span></a></div></dialog>';
 
-  const footerLinks = labels.map(([name, href]) => '<li><a href="' + href + '">' + name + '</a></li>').join("");
+  const footerLinks = quickLinks.map(([name, href]) => '<li><a href="' + href + '">' + name + '</a></li>').join("");
   const footerHTML = '<footer class="ixc-footer" aria-label="iCONEX corporate footer">' +
     '<div class="ixc-footer-grid">' +
       '<div class="ixc-footer-brand"><a href="/" aria-label="iCONEX home"><img src="/iconex-header-logo-transparent.png" alt="iCONEX Exhibitions Private Limited" width="480" height="88"></a><h2>iCONEX Exhibitions Private Limited</h2>' +
