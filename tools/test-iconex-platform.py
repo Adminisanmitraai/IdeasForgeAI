@@ -61,40 +61,17 @@ for country in ['India','Bahrain','Oman']:
     assert f"'{country}'" in (root/'global-markets.js').read_text()
 home=Page(root/'index.html')
 assert len(home.find('h1'))==1
-assert [x['data-role-choice'] for x in home.find('button') if 'data-role-choice' in x] == ['exhibitor','sponsor','delegate','partner','visitor']
-assert [x['value'] for x in home.find('option')] == ['exhibitor','sponsor','delegate','partner','visitor']
-assert any(x.get('for')=='ixp-role-select' for x in home.find('label'))
 home_html = (root/'index.html').read_text()
-hero_and_event = home_html.split('<section id="iconex-home-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
-home_hero, event_band = hero_and_event.split('<section id="upcoming-events"', 1)
-assert 'Compare sponsorship and estimate your exhibition budget' not in event_band
-assert 'Enquiry and registration information is submitted on the official event website.' not in event_band
+home_hero = home_html.split('<section id="iconex-home-hero"', 1)[1].split('<!-- editorial:start -->', 1)[0]
 assert home_hero.rstrip().endswith('</section>')
 assert 'data-hero-film=' in home_hero and 'data-hero-toggle' in home_hero and 'data-photo-reel' not in home_hero
-assert 'Register Your Interest' not in home_hero
 assert all(x in home_hero for x in ['Explore Our Events', 'Discover What We Do', 'Partner With Us'])
-assert 'id="participate"' not in home_hero and 'data-event-card' not in home_hero
-assert event_band.index('class="ix-home-event-grid"') < event_band.index('data-event-card') < event_band.index('id="participate"')
-assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
-assert all(x in event_band for x in ['Watch Event Teaser','20–22 April 2027','Gulf Convention Centre'])
-assert 'Explore all event details' in event_band
-assert ('data-upcoming-next' in event_band) == (sum(x['data-status']=='Upcoming' for x in event_cards) > 1)
-assert not any('data-feature-role' in x for x in home.find('a'))
+assert 'href="#our-story"' in home_hero and 'id="our-story"' in home_html
+for marker in ('ix-home-event-band', 'data-event-card', 'data-participation', 'data-role-choice',
+               'data-event-teaser', '#upcoming-events', 'ix-feature-video', 'featured-event:start'):
+    assert marker not in home_html, marker
 for page in ('events/all-events/index.html', 'events/upcoming-events/index.html'):
     assert len([x for x in Page(root/page).find('a') if 'data-feature-role' in x]) == 3
-card = event_band.split('</aside>', 1)[0]
-assert 'class="ix-feature-home-image"' in card and 'View event details' in card
-internal, = [x for x in home.find('a') if 'ix-feature-internal-details' in x.get('class','')]
-assert internal['href']=='/events/details/ai-hsse-2027/'
-
-assert '>Explore Event</a>' not in card
-upcoming = json.loads((root/'content/platform.json').read_text())['upcoming']
-teaser, = [v for v in home.find('a') if 'data-event-teaser' in v]
-assert teaser['href'] == upcoming['resources']['teaser']
-assert teaser['aria-controls'] in [x.get('id') for x in home.find('dialog')]
-player, = [x for x in home.find('video') if 'data-hero-film' not in x]
-assert player['preload'] == 'none' and 'controls' in player and 'muted' in player and 'src' not in player
-assert available(player['poster'])
 assert all(available(x['href']) for x in home.find('a') if x.get('href','').startswith('/events/'))
 assert all(available(x['src']) for x in home.find('img'))
 explorer_links = [a for a in Page(explore).find('a') if a.get('href','').startswith('/events/details/')]
@@ -112,7 +89,6 @@ assert len(contact.find('h1'))==1
 primary, = [a for a in contact.find('a') if 'data-primary-enquiry' in a]
 assert primary['href']=='https://iconexglobal.com/contact#contact-form'
 assert contact_raw.index('data-primary-enquiry')<contact_raw.index('id="quoteDemo"')
-assert 'Read the teaser summary' in home_html
 assert len([x for x in home.find('details') if x.get('class')=='ed-service']) == 9
 assert len([x for x in home.find('details') if x.get('class')=='ed-stage']) == 7
 assert len([x for x in home.find('article') if x.get('class')=='ed-story']) == 3
