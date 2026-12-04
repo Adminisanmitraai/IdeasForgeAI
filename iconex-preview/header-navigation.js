@@ -12,64 +12,13 @@
   const panel = oldPanel.cloneNode(true);
   oldToggle.replaceWith(toggle);
   oldPanel.replaceWith(panel);
-  const eventsButton = document.getElementById('ix-events-toggle');
-  const eventsPanel = document.getElementById('ix-events-links');
-  const eventsItem = document.getElementById('ix-events-item');
-  const mobileEvents = document.getElementById('ix-mobile-events');
   const closeButton = drawer.querySelector('.ix-close');
   const mainElement = document.getElementById('main');
   const desktop = window.matchMedia('(min-width: 1024px)');
-  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let hoverTimer = null;
   let closeTimer = null;
   let priorOverflow = '';
   let lastFocus = null;
-
-  function setEvents(open, focusLink) {
-    window.clearTimeout(hoverTimer);
-    eventsButton.setAttribute('aria-expanded', String(open));
-    eventsPanel.hidden = !open;
-    if (open && focusLink) {
-      const links = eventsPanel.querySelectorAll('a');
-      links[focusLink === 'last' ? links.length - 1 : 0].focus();
-    }
-  }
-  // Reset browser-restored dropdown state on each load; content is fixed to Option A.
-  setEvents(false);
-  if (mobileEvents) mobileEvents.open = false;
-  eventsButton.addEventListener('click', function () {
-    setEvents(eventsButton.getAttribute('aria-expanded') !== 'true');
-  });
-  eventsButton.addEventListener('keydown', function (event) {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      setEvents(true, event.key === 'ArrowUp' ? 'last' : 'first');
-    }
-  });
-  eventsItem.addEventListener('pointerenter', function () {
-    if (desktop.matches && finePointer.matches) setEvents(true);
-  });
-  eventsItem.addEventListener('pointerleave', function () {
-    if (desktop.matches && finePointer.matches) {
-      hoverTimer = window.setTimeout(function () {
-        if (!eventsItem.contains(document.activeElement)) setEvents(false);
-      }, 160);
-    }
-  });
-  eventsItem.addEventListener('focusout', function (event) {
-    if (!eventsItem.contains(event.relatedTarget)) setEvents(false);
-  });
-  document.addEventListener('pointerdown', function (event) {
-    if (!eventsItem.contains(event.target)) setEvents(false);
-  });
-  eventsItem.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      setEvents(false);
-      eventsButton.focus();
-    }
-  });
 
   function finishDrawerClose(returnFocus) {
     window.clearTimeout(closeTimer);
@@ -78,7 +27,6 @@
     drawer.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = priorOverflow;
-    mobileEvents.open = false;
     if (returnFocus && lastFocus && lastFocus.isConnected) lastFocus.focus({preventScroll:true});
   }
   function closeDrawer(returnFocus, immediate) {
@@ -93,7 +41,6 @@
   }
   function openDrawer() {
     if (desktop.matches || drawer.open) return;
-    setEvents(false);
     lastFocus = document.activeElement;
     priorOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -128,7 +75,7 @@
     const rect = drawer.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) closeDrawer(true, false);
   });
-  desktop.addEventListener('change', function () { closeDrawer(false, true); setEvents(false); });
+  desktop.addEventListener('change', function () { closeDrawer(false, true); });
   let scrollScheduled = false;
   function updateScroll() { header.classList.toggle('is-scrolled', window.scrollY > 12); scrollScheduled = false; }
   window.addEventListener('scroll', function () {
@@ -157,9 +104,6 @@
       if (link.getAttribute('href') === path) link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
-    const isEvent = path.startsWith('/events/');
-    eventsButton.dataset.current = String(isEvent);
-    mobileEvents.querySelector('summary').dataset.current = String(isEvent);
   }
   function eventDestination(upcoming) {
     const title = upcoming ? 'Upcoming Events' : 'All Events';
@@ -190,7 +134,6 @@
     const search = location.search;
     const sectionAnchor = path === '/' && ['#global-markets', '#partner-with-iconex'].includes(location.hash) ? location.hash : '';
     closeDrawer(false, true);
-    setEvents(false);
     try {
       // Original renderer reads the hash. replaceState does not emit hashchange,
       // so no duplicate carousel timers or extra browser-history entries are created.

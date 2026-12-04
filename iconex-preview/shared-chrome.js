@@ -50,20 +50,6 @@
   }
   window.iconexSyncMeta = syncMetadata;
 
-  const createIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M5 15h14v4H5zM8 15V7h8v8M12 2v3M6 5l-2-2M18 5l2-2"/></svg>';
-  const executeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5ZM3 7v10l9 5 9-5V7M12 12v10"/></svg>';
-  const digitalIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16l4-4 3 3 6-7M15 8h4v4"/></svg>';
-  const filmsIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4M17 9h4m-4 6h4m-11-5 4 2-4 2z"/></svg>';
-  function eventLink(name, subtitle, href, icon) {
-    return '<li><a class="ix-event-link" href="' + href + '" data-ix-route><span class="ix-event-icon" aria-hidden="true">' + icon + '</span><span class="ix-event-copy"><strong>' + name + '</strong><small>' + subtitle + '</small></span></a></li>';
-  }
-  const events =
-    eventLink("What we do", "Explore iCONEX services and capabilities", "/#expertise", createIcon) +
-    eventLink("iCONEX Create", "Internal conferences, summits & forums originated by us", "/events/iconex-create", createIcon) +
-    eventLink("iCONEX Execute", "Custom exhibition stalls, pavilions & client events built by us", "/events/iconex-execute", executeIcon) +
-    eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon) +
-    eventLink("iCONEX Films", "Event films, interviews & exhibition highlights", "/events/iconex-films", filmsIcon);
-  const chev = '<svg class="ix-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>';
   const menuIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
   const closeIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
   const headerHTML =
@@ -73,7 +59,6 @@
       '<nav id="links" class="ix-desktop-nav" aria-label="Main navigation"><ul class="ix-nav-items">' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/" data-ix-route>Home</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/about" data-ix-route>About</a></li>' +
-        '<li class="ix-nav-item" id="ix-events-item"><button id="ix-events-toggle" class="ix-nav-link" type="button" aria-expanded="false" aria-controls="ix-events-links">Expertise ' + chev + '</button><ul id="ix-events-links" class="ix-dropdown" hidden>' + events + '</ul></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="' + explorerPath + '" data-ix-route>Our Events</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/gallery" data-ix-route>Our Work</a></li>' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/global-presence" data-ix-route>Global Presence</a></li>' +
@@ -84,7 +69,6 @@
       '<div class="ix-drawer-top"><h2 id="ix-drawer-title">Explore iCONEX</h2><button class="ix-close" type="button" aria-label="Close navigation menu">' + closeIcon + '</button></div>' +
       '<nav aria-label="Mobile navigation"><ul class="ix-drawer-links">' +
         '<li><a href="/" data-ix-route>Home</a></li><li><a href="/about" data-ix-route>About</a></li>' +
-        '<li><details id="ix-mobile-events"><summary>Expertise ' + chev + '</summary><ul>' + events + '</ul></details></li>' +
         '<li><a href="' + explorerPath + '" data-ix-route>Our Events</a></li>' +
         '<li><a href="/gallery" data-ix-route>Our Work</a></li><li><a href="/global-presence" data-ix-route>Global Presence</a></li>' +
       '</ul></nav><div class="ix-drawer-bottom"><a class="ix-contact" href="/contact" data-ix-route>Contact <span aria-hidden="true">↗</span></a></div></dialog>';
@@ -111,26 +95,10 @@
   if (header && drawer) {
     const menu = header.querySelector("#menu");
     const close = drawer.querySelector(".ix-close");
-    const eventBtn = header.querySelector("#ix-events-toggle");
-    const eventPanel = header.querySelector("#ix-events-links");
     let trigger = null;
     // The existing SPA navigation bridge owns these listeners on SPA pages;
     // standalone pages use the same chrome with this fallback handler.
     const standalone = () => typeof window.render !== "function";
-    const toggleEvents = (open) => { eventPanel.hidden = !open; eventBtn.setAttribute("aria-expanded", String(open)); };
-    eventBtn.addEventListener("click", () => { if (standalone()) toggleEvents(eventPanel.hidden); });
-    eventBtn.addEventListener("keydown", e => {
-      if (!standalone()) return;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault(); toggleEvents(true);
-        const links = eventPanel.querySelectorAll("a");
-        links[e.key === "ArrowUp" ? links.length - 1 : 0]?.focus();
-      }
-      if (e.key === "Escape") { toggleEvents(false); eventBtn.focus(); }
-    });
-    document.addEventListener("pointerdown", e => {
-      if (standalone() && !header.querySelector("#ix-events-item").contains(e.target)) toggleEvents(false);
-    });
     const setMobile = (open) => {
       if (open) {
         trigger = document.activeElement;
@@ -151,11 +119,6 @@
     close.addEventListener("click", () => { if (standalone()) setMobile(false); });
     drawer.addEventListener("cancel", e => { if (standalone()) { e.preventDefault(); setMobile(false); } });
     drawer.addEventListener("click", e => { if (standalone() && e.target === drawer) setMobile(false); });
-    header.addEventListener("keydown", e => {
-      if (!standalone() || e.key !== "Escape" || eventPanel.hidden) return;
-      if (eventPanel.contains(document.activeElement)) eventBtn.focus();
-      toggleEvents(false);
-    });
   }
 
   // Shared chrome uses real HTTP paths, bypassing older hash-route interceptors;
@@ -174,13 +137,10 @@
     const isEvent = page.startsWith("/events/iconex-");
     const active = page.startsWith("/gallery/") ? "/gallery" :
       page.startsWith("/events/") && !isEvent ? normalize(explorerPath) : page;
-    document.querySelectorAll("#ix-shared-header [aria-current]").forEach(a => a.removeAttribute("aria-current"));
-    document.querySelectorAll("#ix-shared-header a[data-ix-route]").forEach(a => {
+    document.querySelectorAll("#iconex-header [aria-current], #iconex-nav-drawer [aria-current]").forEach(a => a.removeAttribute("aria-current"));
+    document.querySelectorAll("#iconex-header a[data-ix-route], #iconex-nav-drawer a[data-ix-route]").forEach(a => {
       if (normalize(a.getAttribute("href")) === active) a.setAttribute("aria-current","page");
     });
-    const btn = document.querySelector("#ix-events-toggle");
-    if (btn) btn.dataset.current = String(isEvent);
-    const summary = document.querySelector("#ix-mobile-events summary");
-    if (summary) summary.dataset.current = String(isEvent);
+
   });
 })();

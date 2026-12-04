@@ -80,7 +80,7 @@ def shell(title,description,body,script_version="20261201-interactive", extra_st
 <title>{e(title)} | iCONEX</title><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-interactive">
-{extra_styles}<script defer src="/shared-chrome.js?v=20261204-editorial-nav"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
+{extra_styles}<script defer src="/shared-chrome.js?v=20261204-simple-nav"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
 </head><body class="ixp-page"><a class="ixp-skip" href="#main">Skip to content</a><div id="ix-shared-header"></div>
 <main id="main" tabindex="-1">{body}</main><div id="ix-shared-footer"></div></body></html>\n'''
 def filters(rows):
