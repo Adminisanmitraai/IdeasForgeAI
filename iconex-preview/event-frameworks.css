@@ -1,0 +1,55 @@
+/* Create and Execute framework introductions. */
+.ix-framework {
+  --ix-framework-columns: 3;
+  background: #f3f5fa;
+  color: #374b8c;
+  padding-block: clamp(32px, 5vw, 72px);
+  font-family: Manrope, Inter, Arial, sans-serif;
+}
+.ix-framework-execute { --ix-framework-columns: 4; }
+.ix-framework .ix-framework-kicker {
+  margin: 0 0 10px;
+  font-size: .79rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.ix-framework h2 {
+  margin: 0 0 12px;
+  color: #374b8c;
+  font-size: clamp(1.8rem, 3.4vw, 3rem);
+  letter-spacing: -.045em;
+  line-height: 1.12;
+}
+.ix-framework .ix-framework-intro {
+  margin: 0;
+  max-width: 67ch;
+  line-height: 1.6;
+}
+.ix-framework .ix-framework-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--ix-framework-columns), minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 25px);
+  margin: clamp(20px, 3vw, 34px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ix-framework .ix-framework-grid li {
+  min-width: 0;
+  padding: clamp(15px, 2vw, 25px);
+  border: 1px solid rgba(55,75,140,.18);
+  border-radius: 10px;
+  background: #fff;
+}
+.ix-framework .ix-framework-grid h3 {
+  margin: 0 0 8px;
+  color: #374b8c;
+  letter-spacing: -.02em;
+  font-size: clamp(1.13rem, 1.7vw, 1.5rem);
+}
+.ix-framework .ix-framework-grid p { margin: 0; line-height: 1.55; }
+@media (max-width: 900px) {
+  .ix-framework-execute { --ix-framework-columns: 2; }
+}
+@media (max-width: 630px) {
+  .ix-framework { --ix-framework-columns: 1; }
+}

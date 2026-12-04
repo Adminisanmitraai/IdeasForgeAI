@@ -21,8 +21,24 @@ function card(e){
   '</div></article>';
 }
 
+const executeMethod=`
+<section class="ix-framework ix-framework-execute" aria-labelledby="execute-4ds-title">
+  <div class="ixec-container">
+    <p class="ix-framework-kicker">THE iCONEX EXECUTE METHOD</p>
+    <h2 id="execute-4ds-title">The 4 D’s of iCONEX Execute</h2>
+    <p class="ix-framework-intro">Four connected stages take an exhibition, pavilion or client event from the first brief to handover.</p>
+    <ol class="ix-framework-grid">
+      <li><h3>Discover</h3><p>Clarify the brief, audience, venue constraints and what the project needs to achieve.</p></li>
+      <li><h3>Design</h3><p>Translate the brief into a visual and spatial concept, with a clear plan for visitor flow and brand storytelling.</p></li>
+      <li><h3>Develop</h3><p>Turn the design into a build-ready plan through technical detailing, material selection and production coordination.</p></li>
+      <li><h3>Deliver</h3><p>Coordinate installation, on-site operations and handover so the experience works on the floor.</p></li>
+    </ol>
+  </div>
+</section>`;
+
 window.iconexExecuteCatalogue=function(){return '<div class="ixec-page">'+
 '<section class="ixec-hero"><div class="ixec-container"><div class="ixec-emblem" aria-hidden="true"></div><p class="ixec-overline">iCONEX EXECUTE · YOUR VISION, OUR CRAFT</p><h1>Events, Conferences &amp; Exhibitions Executed for Global Partners</h1><p class="ixec-lead">From ministerial congresses and energy conclaves to international trade expos—we partner with organizations worldwide to engineer, manage, and deliver high-impact events from brief to handover.</p><p class="ix-execute-cta"><a class="ix-project-action" href="/contact">Discuss your exhibition project ↗</a></p></div></section>'+
+executeMethod+
 '<section class="ixec-pillar-section"><div class="ixec-container"><div class="ixec-pillars">'+['Exhibition Stand Design & Visualisation','Fabrication & Installation','Pavilion Concepts','On-Site Project Coordination','Dismantling'].map(x=>'<span class="ixec-pillar">'+safe(x)+'</span>').join('')+'</div></div></section>'+
 '<section class="ixec-container ix-delivery-section" aria-labelledby="ix-delivery-title"><p class="ixec-overline">SELECTED WORK</p><h2 id="ix-delivery-title">Event delivery across sectors</h2><p>Three examples from the iCONEX Execute catalogue, spanning congresses, trade exhibitions and conferences.</p><div class="ix-delivery-grid">'+[
  {title:'World Renewable Energy Congress',meta:'January 2025 · Bahrain',details:'An international congress focused on renewable energy.'},

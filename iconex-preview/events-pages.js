@@ -16,6 +16,20 @@ closing:'Have an Exhibition Stall, Pavilion, or Corporate Event in Mind?',action
 };
 const esc=v=>String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
+const createPhilosophy=`
+<section class="ix-framework ix-framework-create" aria-labelledby="create-3is-title">
+  <div class="ixe-wrap">
+    <p class="ix-framework-kicker">THE iCONEX CREATE PHILOSOPHY</p>
+    <h2 id="create-3is-title">The 3 I’s of iCONEX Create</h2>
+    <p class="ix-framework-intro">The principles behind the conferences, summits and forums we originate.</p>
+    <ul class="ix-framework-grid">
+      <li><h3>Inspire</h3><p>Start with an industry issue that matters and bring together the people who can move the conversation forward.</p></li>
+      <li><h3>Innovate</h3><p>Shape a distinctive programme and event format that make it easier to exchange ideas and build connections.</p></li>
+      <li><h3>Implement</h3><p>Turn the concept into a live platform by coordinating the programme, participants, partnerships and event operations.</p></li>
+    </ul>
+  </div>
+</section>`;
+
 const ixFilters=['All Platforms (5)','Healthcare & EMS','HSE & Artificial Intelligence','Energy & Digitalisation','Hospitality & Destinations'];
 document.addEventListener('click',event=>{
  const control=event.target.closest('button[data-ixe-filter]');
@@ -49,7 +63,7 @@ window.iconexEventsPage=function(kind){
     '<h3>'+esc(c.title)+'</h3><p class="ixe-details">'+esc(c.details)+'</p>'+
     '<p class="ixe-desc">'+esc(c.desc)+'</p></article>').join('');
  const filters=isCreate?'<div class="ixe-filters" role="group" aria-label="Filter platforms by sector">'+ixFilters.map((f,i)=>'<button type="button" class="ixe-filter'+(i===0?' is-active':'')+'" data-ixe-filter="'+(i===0?'all':esc(f))+'" aria-pressed="'+(i===0?'true':'false')+'">'+esc(f)+'</button>').join('')+'</div>':'';
- return '<div class="ixe-page'+(isCreate?' ixe-create':'')+'"><section class="ixe-hero"><div class="ixe-wrap"><div class="ixe-watermark" aria-hidden="true"><span></span></div><p class="ixe-eyebrow">'+esc(data.eyebrow)+'</p><h1>'+esc(data.headline)+'</h1><p class="ixe-lead">'+esc(data.lead)+'</p></div></section><section class="ixe-cover"><div class="ixe-wrap"><h2 class="ixe-small-heading">'+(isCreate?'What iCONEX Create Covers':'End-to-End Execution Capabilities')+'</h2><div class="ixe-pills">'+data.strip.map(x=>'<span class="ixe-capability">'+esc(x)+'</span>').join('')+'</div></div></section><section class="ixe-showcase"><div class="ixe-wrap"><p class="ixe-eyebrow">'+(isCreate?'OUR PLATFORMS':'OUR DESIGN WORK')+'</p><h2>'+esc(data.label)+'</h2>'+filters+(!isCreate?'<p class="ixe-disclosure">Explore concepts for exhibition environments, pavilions and corporate events.</p>':'')+'<div class="ixe-grid">'+cards+'</div></div></section>'+(!isCreate?'<section class="ixe-end"><div class="ixe-wrap"><div class="ixe-panel"><h2>'+esc(data.closing)+'</h2><div class="ixe-closing-actions"><a href="/contact" data-ix-route class="ixe-close-cta">'+esc(data.action)+'</a></div></div></div></section>':'')+'</div>';
+ return '<div class="ixe-page'+(isCreate?' ixe-create':'')+'"><section class="ixe-hero"><div class="ixe-wrap"><div class="ixe-watermark" aria-hidden="true"><span></span></div><p class="ixe-eyebrow">'+esc(data.eyebrow)+'</p><h1>'+esc(data.headline)+'</h1><p class="ixe-lead">'+esc(data.lead)+'</p></div></section>'+(isCreate?createPhilosophy:'')+'<section class="ixe-cover"><div class="ixe-wrap"><h2 class="ixe-small-heading">'+(isCreate?'What iCONEX Create Covers':'End-to-End Execution Capabilities')+'</h2><div class="ixe-pills">'+data.strip.map(x=>'<span class="ixe-capability">'+esc(x)+'</span>').join('')+'</div></div></section><section class="ixe-showcase"><div class="ixe-wrap"><p class="ixe-eyebrow">'+(isCreate?'OUR PLATFORMS':'OUR DESIGN WORK')+'</p><h2>'+esc(data.label)+'</h2>'+filters+(!isCreate?'<p class="ixe-disclosure">Explore concepts for exhibition environments, pavilions and corporate events.</p>':'')+'<div class="ixe-grid">'+cards+'</div></div></section>'+(!isCreate?'<section class="ixe-end"><div class="ixe-wrap"><div class="ixe-panel"><h2>'+esc(data.closing)+'</h2><div class="ixe-closing-actions"><a href="/contact" data-ix-route class="ixe-close-cta">'+esc(data.action)+'</a></div></div></div></section>':'')+'</div>';
 };
 
 })();
