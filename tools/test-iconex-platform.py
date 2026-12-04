@@ -65,7 +65,9 @@ home_html = (root/'index.html').read_text()
 home_hero = home_html.split('<section id="iconex-home-hero"', 1)[1].split('<!-- editorial:start -->', 1)[0]
 assert home_hero.rstrip().endswith('</section>')
 assert 'data-hero-film=' in home_hero and 'data-hero-toggle' in home_hero and 'data-photo-reel' not in home_hero
-assert all(x in home_hero for x in ['Explore Our Events', 'Discover What We Do', 'Partner With Us'])
+assert 'href="/events/iconex-create">Create</a>' in home_hero
+assert 'href="/events/iconex-execute">Execute</a>' in home_hero
+assert all(x not in home_hero for x in ['Explore Our Events', 'Discover What We Do', 'Partner With Us'])
 assert 'href="#our-story"' in home_hero and 'id="our-story"' in home_html
 for marker in ('ix-home-event-band', 'data-event-card', 'data-participation', 'data-role-choice',
                'data-event-teaser', '#upcoming-events', 'ix-feature-video', 'featured-event:start'):
