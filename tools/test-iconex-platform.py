@@ -61,18 +61,18 @@ for country in ['India','Bahrain','Oman']:
     assert f"'{country}'" in (root/'global-markets.js').read_text()
 home=Page(root/'index.html')
 assert len(home.find('h1'))==1
-assert not any('data-role-choice' in x for x in home.find('button'))
+assert [x['data-role-choice'] for x in home.find('button') if 'data-role-choice' in x] == ['exhibitor','sponsor','delegate','partner','visitor']
 assert [x['value'] for x in home.find('option')] == ['exhibitor','sponsor','delegate','partner','visitor']
 assert any(x.get('for')=='ixp-role-select' for x in home.find('label'))
 home_html = (root/'index.html').read_text()
-hero_and_event = home_html.split('<section id="iconex-mission-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
+hero_and_event = home_html.split('<section id="iconex-home-hero"', 1)[1].split('<div id="ix-home-details"', 1)[0]
 home_hero, event_band = hero_and_event.split('<section id="upcoming-events"', 1)
 assert 'Compare sponsorship and estimate your exhibition budget' not in event_band
 assert 'Enquiry and registration information is submitted on the official event website.' not in event_band
 assert home_hero.rstrip().endswith('</section>')
-assert '<img ' not in home_hero and 'data-photo-reel' not in home_hero
+assert 'data-hero-film=' in home_hero and 'data-hero-toggle' in home_hero and 'data-photo-reel' not in home_hero
 assert 'Register Your Interest' not in home_hero
-assert all(x in home_hero for x in ['Explore Events', 'Discover Our 4D Approach'])
+assert all(x in home_hero for x in ['Explore Our Events', 'Discover What We Do', 'Partner With Us'])
 assert 'id="participate"' not in home_hero and 'data-event-card' not in home_hero
 assert event_band.index('class="ix-home-event-grid"') < event_band.index('data-event-card') < event_band.index('id="participate"')
 assert len([x for x in home.find('aside') if 'data-event-card' in x])==1
@@ -92,7 +92,7 @@ upcoming = json.loads((root/'content/platform.json').read_text())['upcoming']
 teaser, = [v for v in home.find('a') if 'data-event-teaser' in v]
 assert teaser['href'] == upcoming['resources']['teaser']
 assert teaser['aria-controls'] in [x.get('id') for x in home.find('dialog')]
-player, = home.find('video')
+player, = [x for x in home.find('video') if 'data-hero-film' not in x]
 assert player['preload'] == 'none' and 'controls' in player and 'muted' in player and 'src' not in player
 assert available(player['poster'])
 assert all(available(x['href']) for x in home.find('a') if x.get('href','').startswith('/events/'))
@@ -113,4 +113,9 @@ primary, = [a for a in contact.find('a') if 'data-primary-enquiry' in a]
 assert primary['href']=='https://iconexglobal.com/contact#contact-form'
 assert contact_raw.index('data-primary-enquiry')<contact_raw.index('id="quoteDemo"')
 assert 'Read the teaser summary' in home_html
+assert len([x for x in home.find('details') if x.get('class')=='ed-service']) == 9
+assert len([x for x in home.find('details') if x.get('class')=='ed-stage']) == 7
+assert len([x for x in home.find('article') if x.get('class')=='ed-story']) == 3
+assert any(x.get('name')=='q' for x in Page(explore).find('input'))
+assert len([x for x in contact.find('div') if 'data-enquiry-panel' in x]) == 6
 print(f'Checked {len(pages)} pages, {len(event_cards)} event cards and {sum(len(a["photos"]) for a in albums)} gallery photographs.')

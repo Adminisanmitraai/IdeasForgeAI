@@ -141,3 +141,5 @@
   .ixe-explorer .ixp-event { transition: border-color .18s ease, box-shadow .18s ease; }
   .ixe-explorer .ixp-event:is(:hover, :focus-within) { box-shadow: 0 9px 24px rgba(55, 75, 140, .14); }
 }
+.ixe-search-field { grid-column:1 / -1; }
+.ixe-filter-panel input[type=search] { width:100%;font-weight:600;border-color:rgba(55,75,140,.58); }

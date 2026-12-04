@@ -11,7 +11,8 @@
     ["iCONEX Execute", "/events/iconex-execute"],
     ["iCONEX Digital", "/events/iconex-digital"],
     ["iCONEX Films", "/events/iconex-films"],
-    ["Gallery", "/gallery"],
+    ["Our Work", "/gallery"],
+    ["Global Presence", "/global-presence"],
     ["Career", "/career"],
     ["Contact Us", "/contact"]
   ];
@@ -57,6 +58,7 @@
     return '<li><a class="ix-event-link" href="' + href + '" data-ix-route><span class="ix-event-icon" aria-hidden="true">' + icon + '</span><span class="ix-event-copy"><strong>' + name + '</strong><small>' + subtitle + '</small></span></a></li>';
   }
   const events =
+    eventLink("What we do", "Explore iCONEX services and capabilities", "/#expertise", createIcon) +
     eventLink("iCONEX Create", "Internal conferences, summits & forums originated by us", "/events/iconex-create", createIcon) +
     eventLink("iCONEX Execute", "Custom exhibition stalls, pavilions & client events built by us", "/events/iconex-execute", executeIcon) +
     eventLink("iCONEX Digital", "Digital media marketing for events & service businesses", "/events/iconex-digital", digitalIcon) +
@@ -70,22 +72,22 @@
         '<img src="/iconex-header-logo-transparent.png" alt="iCONEX Exhibitions Private Limited" width="480" height="88"></a>' +
       '<nav id="links" class="ix-desktop-nav" aria-label="Main navigation"><ul class="ix-nav-items">' +
         '<li class="ix-nav-item"><a class="ix-nav-link" href="/" data-ix-route>Home</a></li>' +
-        '<li class="ix-nav-item"><a class="ix-nav-link" href="/about" data-ix-route>About Us</a></li>' +
-        '<li class="ix-nav-item" id="ix-events-item"><button id="ix-events-toggle" class="ix-nav-link" type="button" aria-expanded="false" aria-controls="ix-events-links">Events ' + chev + '</button><ul id="ix-events-links" class="ix-dropdown" hidden>' + events + '</ul></li>' +
-        '<li class="ix-nav-item"><a class="ix-nav-link" href="' + explorerPath + '" data-ix-route>Event Explorer</a></li>' +
-        '<li class="ix-nav-item"><a class="ix-nav-link" href="/gallery" data-ix-route>Gallery</a></li>' +
-        '<li class="ix-nav-item"><a class="ix-nav-link" href="/career" data-ix-route>Career</a></li>' +
+        '<li class="ix-nav-item"><a class="ix-nav-link" href="/about" data-ix-route>About</a></li>' +
+        '<li class="ix-nav-item" id="ix-events-item"><button id="ix-events-toggle" class="ix-nav-link" type="button" aria-expanded="false" aria-controls="ix-events-links">Expertise ' + chev + '</button><ul id="ix-events-links" class="ix-dropdown" hidden>' + events + '</ul></li>' +
+        '<li class="ix-nav-item"><a class="ix-nav-link" href="' + explorerPath + '" data-ix-route>Our Events</a></li>' +
+        '<li class="ix-nav-item"><a class="ix-nav-link" href="/gallery" data-ix-route>Our Work</a></li>' +
+        '<li class="ix-nav-item"><a class="ix-nav-link" href="/global-presence" data-ix-route>Global Presence</a></li>' +
       '</ul></nav>' +
-      '<div class="ix-nav-actions"><a class="ix-contact" href="/contact" data-ix-route>Contact Us <span aria-hidden="true">↗</span></a>' +
+      '<div class="ix-nav-actions"><a class="ix-contact" href="/contact" data-ix-route>Contact <span aria-hidden="true">↗</span></a>' +
       '<button type="button" id="menu" class="ix-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="iconex-nav-drawer" aria-haspopup="dialog">' + menuIcon + '</button></div></div></header>' +
     '<dialog class="ixc-drawer" id="iconex-nav-drawer" aria-labelledby="ix-drawer-title">' +
       '<div class="ix-drawer-top"><h2 id="ix-drawer-title">Explore iCONEX</h2><button class="ix-close" type="button" aria-label="Close navigation menu">' + closeIcon + '</button></div>' +
       '<nav aria-label="Mobile navigation"><ul class="ix-drawer-links">' +
-        '<li><a href="/" data-ix-route>Home</a></li><li><a href="/about" data-ix-route>About Us</a></li>' +
-        '<li><details id="ix-mobile-events"><summary>Events ' + chev + '</summary><ul>' + events + '</ul></details></li>' +
-        '<li><a href="' + explorerPath + '" data-ix-route>Event Explorer</a></li>' +
-        '<li><a href="/gallery" data-ix-route>Gallery</a></li><li><a href="/career" data-ix-route>Career</a></li>' +
-      '</ul></nav><div class="ix-drawer-bottom"><a class="ix-contact" href="/contact" data-ix-route>Contact Us <span aria-hidden="true">↗</span></a></div></dialog>';
+        '<li><a href="/" data-ix-route>Home</a></li><li><a href="/about" data-ix-route>About</a></li>' +
+        '<li><details id="ix-mobile-events"><summary>Expertise ' + chev + '</summary><ul>' + events + '</ul></details></li>' +
+        '<li><a href="' + explorerPath + '" data-ix-route>Our Events</a></li>' +
+        '<li><a href="/gallery" data-ix-route>Our Work</a></li><li><a href="/global-presence" data-ix-route>Global Presence</a></li>' +
+      '</ul></nav><div class="ix-drawer-bottom"><a class="ix-contact" href="/contact" data-ix-route>Contact <span aria-hidden="true">↗</span></a></div></dialog>';
 
   const footerLinks = labels.map(([name, href]) => '<li><a href="' + href + '">' + name + '</a></li>').join("");
   const footerHTML = '<footer class="ixc-footer" aria-label="iCONEX corporate footer">' +
@@ -169,8 +171,9 @@
   document.addEventListener("DOMContentLoaded", function () {
     syncMetadata();
     const page = currentRoute();
-    const isEvent = page.startsWith("/events/") && page !== normalize(explorerPath);
-    const active = page.startsWith("/gallery/") ? "/gallery" : page;
+    const isEvent = page.startsWith("/events/iconex-");
+    const active = page.startsWith("/gallery/") ? "/gallery" :
+      page.startsWith("/events/") && !isEvent ? normalize(explorerPath) : page;
     document.querySelectorAll("#ix-shared-header [aria-current]").forEach(a => a.removeAttribute("aria-current"));
     document.querySelectorAll("#ix-shared-header a[data-ix-route]").forEach(a => {
       if (normalize(a.getAttribute("href")) === active) a.setAttribute("aria-current","page");

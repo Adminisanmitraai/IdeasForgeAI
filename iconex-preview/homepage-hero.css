@@ -194,3 +194,6 @@
 .ix-feature-video-summary { margin-top: 10px; }
 .ix-feature-video-summary summary { font-weight: 700; cursor: pointer; }
 .ix-feature-video-summary p { margin: 8px 0 0; }
+
+/* Keep the participation state readable and the upcoming cards in the same visual band. */
+.ix-home-event-band { background:#f3f5fa; }

@@ -41,3 +41,11 @@
 }
 
 .ixga-lightbox a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+/* Natural photo proportions on album pages. Filtering and lightbox order follow the DOM. */
+.ixga-grid.ixga-images { display:block; column-count:3; column-gap:clamp(14px,2vw,26px); }
+.ixga-images .ixga-figure { break-inside:avoid; margin:0 0 18px; }
+.ixga-images .ixga-photo-tile { aspect-ratio:auto; }
+.ixga-images .ixga-photo-tile img { aspect-ratio:auto; height:auto; display:block; width:100%; }
+@media (max-width:860px) { .ixga-grid.ixga-images { column-count:2; } }
+@media (max-width:550px) { .ixga-grid.ixga-images { column-count:1; } }

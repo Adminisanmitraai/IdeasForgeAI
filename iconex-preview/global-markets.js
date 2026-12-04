@@ -4,20 +4,25 @@
   const previousHero = window.heroSlider;
   if (typeof previousHero !== 'function' || previousHero.iconexMarkets) return;
 
+  // Markets are listed on iconexglobal.com/global-presence; coordinates are map references, not office addresses.
   const markets = [
-    { id: 'in', code: 'IN', name: 'Republic of India', region: 'South Asia HQ', city: 'New Delhi & Hyderabad', focus: 'Government exhibitions, international summits and turnkey pavilions.', pinLocation: 'New Delhi', lon: 77.2, lat: 28.6 },
-    { id: 'bh', code: 'BH', name: 'Kingdom of Bahrain', region: 'GCC Regional Hub', city: 'Manama', focus: 'Ministerial conferences, HSE forums and cross-border industry platforms.', lon: 50.6, lat: 26.2 },
-    { id: 'sa', code: 'SA', name: 'Kingdom of Saudi Arabia', region: 'GCC Market', city: 'Al Khobar & Riyadh', focus: 'Energy conclaves, international summits and industry delegations.', pinLocation: 'Riyadh', lon: 46.7, lat: 24.7 },
-    { id: 'ae', code: 'AE', name: 'United Arab Emirates', region: 'GCC Market', city: 'Dubai & Abu Dhabi', focus: 'International exhibitions, business delegations and industry platforms.', pinLocation: 'Abu Dhabi', lon: 54.4, lat: 24.5 },
-    { id: 'om', code: 'OM', name: 'Sultanate of Oman', region: 'GCC Market', city: 'Muscat', focus: 'Energy and HSE forums, industry conferences and delegate exchange.', lon: 58.4, lat: 23.6 },
-    { id: 'kw', code: 'KW', name: 'State of Kuwait', region: 'GCC Market', city: 'Kuwait City', focus: 'Industry conferences, energy forums and government participation.', lon: 48.0, lat: 29.4 },
-    { id: 'gb', code: 'UK', name: 'United Kingdom', region: 'European Partner Network', city: 'London', focus: 'Cross-border partnerships and international delegate participation.', lon: -0.1, lat: 51.5 },
-    { id: 'us', code: 'US', name: 'United States of America', region: 'North American Partner Network', city: '', focus: 'International delegate connections and cross-border industry partnerships.', pinLocation: 'Central United States', lon: -95.0, lat: 39.0 }
+    { id:'in', code:'IN', name:'Republic of India', region:'Listed market', city:'New Delhi', focus:'iCONEX has a published India operations contact and an event archive for India.', lon:77.2, lat:28.6 },
+    { id:'bh', code:'BH', name:'Kingdom of Bahrain', region:'Listed market', city:'Bahrain', focus:'iCONEX publishes a Bahrain operations contact. Bahrain is also the venue for AI-HSSE 2027.', lon:50.6, lat:26.2 },
+    { id:'sa', code:'SA', name:'Kingdom of Saudi Arabia', region:'Listed market', city:'', focus:'Saudi Arabia is listed on the official iCONEX Global Presence page.', lon:46.7, lat:24.7 },
+    { id:'ae', code:'AE', name:'United Arab Emirates', region:'Listed market', city:'', focus:'The UAE is listed on the official iCONEX Global Presence page.', lon:54.4, lat:24.5 },
+    { id:'om', code:'OM', name:'Sultanate of Oman', region:'Listed market', city:'Oman', focus:'The iCONEX archive includes the May 2022 Global HSE conference and exhibition in Oman.', lon:58.4, lat:23.6 },
+    { id:'kw', code:'KW', name:'State of Kuwait', region:'Listed market', city:'', focus:'Kuwait is listed on the official iCONEX Global Presence page.', lon:48.0, lat:29.4 },
+    { id:'us', code:'US', name:'United States of America', region:'Listed market', city:'', focus:'The United States is listed on the official iCONEX Global Presence page.', lon:-95.0, lat:39.0 }
   ];
   const eventCountries = new Map([['in','India'],['bh','Bahrain'],['om','Oman']]);
+  const previews = new Map([
+    ['in', {title:'GEDC India', year:'2023', slug:'gedc-india-may-2023', photo:'/assets/gedc-event.avif'}],
+    ['bh', {title:'AI-HSSE', year:'2027', slug:'ai-hsse-2027', photo:'/assets/ai-hsse-2027-official-banner.webp'}],
+    ['om', {title:'Global HSE', year:'2022', slug:'global-hse-may-2022', photo:'/assets/global-hse-event.avif'}]
+  ]);
   const byId = new Map(markets.map(market => [market.id, market]));
   const overline = 'CROSS-BORDER REACH &amp; GLOBAL FOOTPRINT';
-  const lead = 'iCONEX supports projects and industry platforms across multiple markets—connecting governments, international delegates, and enterprise ecosystems worldwide.';
+  const lead = 'Explore the markets listed by iCONEX and see event highlights where we have a verified record. Map markers are not office addresses.';
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const text = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   // The land, pins and callouts use one plate carrée frame: 180°W–180°E, 90°N–60°S.
@@ -35,7 +40,6 @@
     sa: { y: 40, side: 'left', name: 'SAUDI ARABIA', direction: 'up' },
     kw: { y: 80, side: 'right', name: 'KUWAIT', direction: 'up' },
     us: { y: 425, side: 'center', name: 'USA', direction: 'down' },
-    gb: { y: 370, side: 'center', name: 'UK', direction: 'down' },
     bh: { y: 375, side: 'left', name: 'BAHRAIN', direction: 'down' },
     ae: { y: 430, side: 'center', name: 'UAE', direction: 'down' },
     om: { y: 390, side: 'right', name: 'OMAN', direction: 'down' },
@@ -63,7 +67,7 @@
   }
   function mapStage() {
     return `<ix-markets-map class="ix-markets-stage">
-      <div class="ix-markets-viewport" role="group" aria-label="Interactive world map of eight iCONEX markets">
+      <div class="ix-markets-viewport" role="group" aria-label="Interactive map of markets listed by iCONEX">
         <div class="ix-markets-canvas">
           <img class="ix-markets-base" src="./assets/world-markets.svg?v=20261113-geo" width="${mapWidth}" height="${mapHeight}" alt="" loading="lazy" decoding="async">
           <svg class="ix-markets-overlay" viewBox="0 0 ${mapWidth} ${mapHeight}" aria-hidden="true" focusable="false">
@@ -77,12 +81,16 @@
       </div>
       <div class="ix-markets-directory" role="group" aria-label="Select a market">${markets.map(market => button(market, false)).join('')}</div>
       <div class="ix-markets-related"><p data-market-related role="status">Choose a market to see whether the Event Explorer has events from that country.</p><a class="ixp-button ixp-outline" data-market-events href="/events/explore/">Browse Event Explorer</a></div>
+      <article class="ed-market-preview" data-market-preview hidden>
+        <img alt="" loading="lazy" width="400" height="226">
+        <div><h3></h3><a class="ixp-button ixp-outline">View event details</a></div>
+      </article>
     </ix-markets-map>`;
   }
   function desks() {
     const destinations = [
-      ['SOUTH ASIA HEADQUARTERS', 'New Delhi, Republic of India', 'Driving large-scale government exhibitions, international summits, and turnkey pavilion engineering across India and APAC.', '+91 11 4912 2344', 'connect@iconex.in'],
-      ['MIDDLE EAST REGIONAL HUB', 'Manama, Kingdom of Bahrain', 'Delivering high-level ministerial conferences, HSE forums, and cross-border industry platforms across the GCC.', '+973 1740 2889', 'info@iconexgulf.com']
+      ['INDIA OPERATIONS', 'New Delhi, Republic of India', 'Contact the India operations team for events and business enquiries.', '+91 11 4912 2344', 'connect@iconex.in'],
+      ['MIDDLE EAST OPERATIONS', 'Riffa, Kingdom of Bahrain', 'Contact the Middle East operations team for events and business enquiries.', '+973 1740 2889', 'info@iconexgulf.com']
     ];
     return `<div class="ix-markets-desks">${destinations.map(([badge, city, description, phone, email]) => `<article class="ix-markets-desk"><p class="ix-markets-desk-tag">${badge}</p><h3 class="ix-markets-desk-title">${city}</h3><p class="ix-markets-desk-copy">${description}</p><p class="ix-markets-desk-links"><a href="tel:${phone.replace(/\s/g, '')}">${phone}</a><span aria-hidden="true">·</span><a href="mailto:${email}">${email}</a></p></article>`).join('')}</div>`;
   }
@@ -209,6 +217,14 @@
         const selectedMarket = byId.get(this.selected);
         const events = this.querySelector('[data-market-events]');
         const message = this.querySelector('[data-market-related]');
+        const preview = this.querySelector('[data-market-preview]');
+        const info = previews.get(this.selected);
+        preview.hidden = !info;
+        if (info) {
+          preview.querySelector('img').src = info.photo;
+          preview.querySelector('h3').textContent = info.title + ' ' + info.year;
+          preview.querySelector('a').href = '/events/details/' + info.slug + '/';
+        }
         events.href = country ? '/events/explore/?country=' + encodeURIComponent(country) : '/events/explore/';
         events.textContent = country ? 'Explore events in ' + country : 'Browse Event Explorer';
         message.textContent = country ? 'Browse verified event listings for ' + country + '.'

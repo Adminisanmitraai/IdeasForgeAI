@@ -33,6 +33,14 @@ def hydrate(settings):
         rows.append({**dict(slug=a['slug'], title=title, industry=industry, category=category, country=country, year=a['year'], status='Past',
             date=a['date'], venue=a.get('location',''), image=a['cover']['src'], width=a['cover']['width'], height=a['cover']['height'],
             gallery='/gallery/'+a['slug']+'/', source=a['sourceUrl'], description=description), **x})
+    verified = {
+        'ghse-september-2019': ('30 September–3 October 2019','Gulf Convention Centre, Kingdom of Bahrain'),
+        'gedc-india-may-2023': ('25–26 May 2023','Pride Plaza Hotel, Aerocity, New Delhi, India'),
+        'gdec-july-2023': ('21–23 July 2023','India Expo Centre & Mart, Greater Noida, India')
+    }
+    for row in rows:
+        if row['slug'] in verified:
+            row['date'],row['venue']=verified[row['slug']]
     rows.extend(settings.get('additional_events',[]))
     assert len({x['slug'] for x in rows})==len(rows), 'duplicate slugs'
     for item in rows:
@@ -58,7 +66,7 @@ def card(row):
     return f'''<article class="ixp-card ixp-event" data-status="{e(row['status'])}" data-country="{e(row.get('country',''))}" data-year="{e(str(row['year']))}" data-industry="{e(row['industry'])}" data-category="{e(row['category'])}">
   {image(row)}
   <div class="ixp-body ixe-event-body">
-    <div class="ixe-event-classification"><span class="ixe-event-badge">{e(row['status'])}</span><span class="ixe-event-category">{e(row['category'])}</span></div>
+    <div class="ixe-event-classification"><span class="ixe-event-badge">{e(row['status'])}</span><span class="ixe-event-category">{e(row['industry'])}</span></div>
     <h2>{e(row['title'])}</h2>
     <p class="ixe-event-meta">{e(label)}</p>
     <p class="ixe-event-description">{e(row['description'])}</p>
@@ -72,7 +80,7 @@ def shell(title,description,body,script_version="20261201-interactive", extra_st
 <title>{e(title)} | iCONEX</title><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/shared-chrome.css?v=step2-20261124">
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-interactive">
-{extra_styles}<script defer src="/shared-chrome.js?v=explorer-nav-20261201"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
+{extra_styles}<script defer src="/shared-chrome.js?v=20261204-editorial-nav"></script><script defer src="/interactive-platform.js?v={script_version}"></script>
 </head><body class="ixp-page"><a class="ixp-skip" href="#main">Skip to content</a><div id="ix-shared-header"></div>
 <main id="main" tabindex="-1">{body}</main><div id="ix-shared-footer"></div></body></html>\n'''
 def filters(rows):
@@ -80,7 +88,31 @@ def filters(rows):
     for name,key in [('Status','status'),('Industry','industry'),('Country','country'),('Year','year'),('Event category','category')]:
         options = sorted({str(x.get(key,'')) for x in rows if x.get(key)}, reverse=key=='year')
         parts.append(f'<label>{name}<select name="{key}"><option value="">All</option>'+''.join(f'<option>{e(v)}</option>' for v in options)+'</select></label>')
+    parts.insert(0, '<label class="ixe-search-field">Search events<input type="search" name="q" placeholder="Event, place or industry" maxlength="100"></label>')
     return '<form class="ixp-filter-form ixe-filter-panel" data-event-filters aria-label="Filter events" aria-controls="ixe-results" hidden>'+''.join(parts)+'<button type="reset" class="ixp-button ixp-outline">Clear filters</button></form>'
+STORIES = {
+    'ghse-september-2019': (
+        'Put HSE practices into conversation across industries.',
+        'The programme focused on efficiency, resilience and sustainability, with technical sessions alongside an industry exhibition.',
+        'The event programme lists iCONEX as organiser of the seventh edition. The gallery documents the conference and exhibition floor.',
+        'The Global HSE 2022 conference programme, looking back at the 2019 event, reports that more than 2,000 meetings were arranged.',
+        'https://www.globalhse.org/pdf/Conference%20Programme%20Global%20HSE%202022%20%282%29.pdf#page=9'
+    ),
+    'gedc-india-may-2023': (
+        'Bring energy and technology decision-makers together to discuss digital transformation.',
+        'The inaugural conclave covered the energy value chain, including oil and gas, renewables, thermal power, nuclear and hydrogen.',
+        'iCONEX and SHESPro organised the event, bringing industry, technology and policy perspectives into the same programme.',
+        'The official post-show report records more than 200 participants.',
+        'https://www.gedcevent.com/assets/pdf/GEDC_Post_Show_Report_2023.pdf#page=2'
+    ),
+    'gdec-july-2023': (
+        'Connect wedding planners and film-production teams with destinations and venues.',
+        'The second edition brought the wedding-destination and film-location markets together through an expo and conference.',
+        'iCONEX organised the second edition at India Expo Centre & Mart. The official archive documents the exhibition and conference.',
+        '',
+        'https://crm.iconexglobal.com/uploads/site/files/1-7-230606105616-9902.pdf#page=2'
+    )
+}
 def detail(row,settings):
     intro=r'<p class="ixp-kicker">'+e(row['status']+' · '+row['category'])+'</p>'
     links=[a(x['url'],x['label']) for x in row.get('actions',[])]
@@ -111,6 +143,15 @@ def detail(row,settings):
                 session=f'<p><strong>Session</strong> {e(profile["session"])}</p>' if profile.get('session') else ''
                 content+=f'''<article class="ixp-card ixp-profile">{photo}<div class="ixp-body"><p class="ixp-kicker">{e(profile['role'])}</p><h3>{e(profile['name'])}</h3><p>{e(profile['designation'])}</p><details><summary>View Profile<span class="ixp-sr"> — {e(profile['name'])}</span></summary><p>{e(profile['bio'])}</p>{session}{a(profile['source'],'Official event profile','ixp-text')}</details></div></article>'''
             content+='</div></section>'
+    if row['slug'] in STORIES:
+        objective, focus, role, result, source = STORIES[row['slug']]
+        facts = [('Objective',objective),('Industry focus',focus),('iCONEX’s role',role)]
+        if result:
+            facts.append(('Reported outcome',result))
+        items = ''.join(f'<dt>{e(label)}</dt><dd>{e(value)}</dd>' for label,value in facts)
+        content+=f'''<section class="ixp-section ed-case" id="event-story" aria-labelledby="event-story-title"><p class="ixp-kicker">Inside Our Events</p><h2 id="event-story-title">The event story</h2><dl>{items}</dl><div class="ixp-actions">{a(row['gallery'],'Explore the photographs')}{a(source,'Read the official event publication','ixp-button ixp-outline')}</div></section>'''
+    if row['slug']==settings['upcoming']['slug']:
+        content+=f'''<section class="ixp-section ed-case" id="event-purpose" aria-labelledby="event-purpose-title"><p class="ixp-kicker">Event format</p><h2 id="event-purpose-title">Practical AI for high-risk operations</h2><p>The conference looks at how AI can improve operational safety, security and environmental performance. The official overview lists keynotes, policy panels, technical sessions, workshops and an exhibition of AI and HSSE technologies.</p><div class="ixp-actions">{a('https://aihsse.com/conference.php','Conference formats')}{a('https://aihsse.com/venue.php','Venue and location','ixp-button ixp-outline')}{a('https://www.aihsse.com/visitor-registration.php','Register to visit the exhibition','ixp-button ixp-outline')}</div></section>'''
     return content+'</div>'
 def build():
     s=json.loads(config.read_text()); rows=hydrate(s)
@@ -121,6 +162,8 @@ def build():
     for row in rows:
         path=root/'events/details'/row['slug']/'index.html'; path.parent.mkdir(parents=True,exist_ok=True)
         detail_styles='<link rel="stylesheet" href="/events/details/detail.css?v=20261201-explorer-alignment">\n'
+        if row['slug'] in STORIES or row['slug']==s['upcoming']['slug']:
+            detail_styles += '<link rel="stylesheet" href="/editorial.css?v=20261204">\n'
         if row['slug']==s['upcoming']['slug']:
             detail_styles += '<link rel="stylesheet" href="/events/details/featured-layout.css?v=20261201">\n'
         path.write_text(shell(row['title'],row['description'],detail(row,s),extra_styles=detail_styles))
@@ -141,6 +184,6 @@ def build():
   <div class="ixp-grid ixe-results" id="ixe-results">{''.join(map(card,rows))}</div>
   <p class="ixp-more ixe-related">{a('/events/iconex-execute','View the full Execute catalogue','ixp-button ixp-outline')}</p>
 </div>'''
-    explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261201-aligned-grid">\n'
-    (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261201-explorer-clear',extra_styles=explorer_styles))
+    explorer_styles='<link rel="stylesheet" href="/events/explore/explorer.css?v=20261204-event-search">\n'
+    (root/'events/explore/index.html').write_text(shell('Event Explorer','Explore upcoming and past iCONEX events by industry, country, year and category.',explorer,script_version='20261204-event-search',extra_styles=explorer_styles))
 if __name__=='__main__': build()

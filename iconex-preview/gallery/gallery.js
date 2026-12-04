@@ -6,6 +6,7 @@
   const slug = location.pathname.replace(/(?:\/index\.html)?\/?$/, '').split('/')[2];
   const album = albums.find(a => a.slug === slug);
   const pageSize = 24;
+  const editorialStories = new Set(['ghse-september-2019','gedc-india-may-2023','gdec-july-2023']);
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch =>
     ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[ch]);
   const datePill = value => '<span class="ixga-pill">' + escape(value) + '</span>';
@@ -49,7 +50,8 @@
       '<a class="ixga-back" href="/gallery/">← Back to All Galleries</a><div class="ixga-meta">' +
       datePill(a.date.toUpperCase()) + (a.location ? datePill(a.location) : '') +
       '<span class="ixga-photo-count">' + countText(a.photos.length,'photo') + '</span></div>' +
-      '<h1>' + escape(a.name) + ' — ' + escape(a.date) + '</h1></div></section>' +
+      '<h1>' + escape(a.name) + ' — ' + escape(a.date) + '</h1>' +
+      (editorialStories.has(a.slug) ? '<a class="ixga-back" href="/events/details/' + escape(a.slug) + '/#event-story">Read the event story</a>' : '') + '</div></section>' +
       '<section class="ixga-wrap ixga-main" aria-label="Album photographs">' +
       (categories.length ? '<div class="ixga-filters" role="group" aria-label="Filter photographs by category">' +
         groupButtons([['all','All Photos'],...categories],'category') + '</div>' : '') +

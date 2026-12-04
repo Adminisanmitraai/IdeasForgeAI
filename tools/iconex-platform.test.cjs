@@ -28,3 +28,10 @@ test('shareable explorer filters preserve unrelated campaign params and fragment
   assert.equal(result.hash,'#results');
   assert.equal(filterURL(result.href,{}).search,'?utm_source=mail');
 });
+
+test('event keyword search narrows results and synchronises the shareable URL',()=>{
+  assert.equal(matches({...event,search:'Global HSE in Bahrain'},{status:'Upcoming',q:'bahrain hse'}),true);
+  assert.equal(matches({...event,search:'Global HSE in Bahrain'},{country:'Oman',q:'hse'}),false);
+  assert.equal(matches({...event,search:'Global HSE in Bahrain'},{q:'GEDC'}),false);
+  assert.equal(filterURL('https://example.test/events/explore/?utm_campaign=one',{q:'  global HSE '}).searchParams.get('q'),'global HSE');
+});

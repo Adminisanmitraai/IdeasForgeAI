@@ -5,7 +5,9 @@
   if (!destination || typeof window.heroSlider !== 'function') return;
   fragments.innerHTML = window.heroSlider();
   fragments.content.querySelector('#iconex-mission-hero')?.remove();
-  destination.replaceChildren(fragments.content);
+  const markets = fragments.content.querySelector('#global-markets');
+  if (markets) destination.append(markets);
+  else destination.replaceChildren(fragments.content);
   if (['#methodology', '#global-markets'].includes(location.hash)) {
     requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }

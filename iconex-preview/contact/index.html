@@ -15,8 +15,10 @@
 <link rel="stylesheet" href="/contact/contact.css?v=20261201-enquiry-flow">
 <link rel="stylesheet" href="/featured-event.css?v=20261201">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<script src="/shared-chrome.js?v=explorer-nav-20261201" defer></script>
+<script src="/shared-chrome.js?v=20261204-editorial-nav" defer></script>
 <link rel="stylesheet" href="/interactive-platform.css?v=20261201-interactive">
+<link rel="stylesheet" href="/editorial.css?v=20261204">
+<script defer src="/editorial.js?v=20261204"></script>
 </head><body class="contact-page">
 <a class="skip" href="#main">Skip to main content</a>
 <div id="ix-shared-header"><noscript><nav class="ix-site-fallback" aria-label="Site navigation"><a href="/">Home</a><a href="/events/explore/">Event Explorer</a><a href="/contact">Contact Us</a></nav></noscript></div>
@@ -53,6 +55,26 @@
     <details><summary>Where can I compare sponsorship options?</summary><p>View the published tiers on the <a class="ixp-text" href="https://aihsse.com/sponsorship-opportunities.php">official AI-HSSE sponsorship page</a>. The event team can confirm pricing and availability.</p></details>
     <details><summary>Which office can I contact about a project?</summary><p>For India, call <a class="ixp-text" href="tel:+911149122344">+91 11 4912 2344</a>. For Middle East enquiries, call the Bahrain office at <a class="ixp-text" href="tel:+97317402889">+973 1740 2889</a>.</p></details>
     <div class="ixp-actions"><a class="ixp-button ixp-outline" href="https://iconexglobal.com/contact#newslatter-form">Subscribe on the official iCONEX website ↗</a></div>
+  </section>
+  <section id="business-enquiry" class="ed-wrap ed-enquiry" aria-labelledby="ed-enquiry-title">
+    <p class="ed-kicker">Choose your enquiry</p>
+    <h2 id="ed-enquiry-title">Let's Build Something Impactful Together.</h2>
+    <label for="ed-enquiry-select">How can we help?
+      <select id="ed-enquiry-select" data-enquiry-route hidden>
+        <option value="organise">Organise an Event</option>
+        <option value="exhibit">Exhibition Participation</option>
+        <option value="sponsor">Sponsorship</option>
+        <option value="partner">Strategic Partnership</option>
+        <option value="delegate">Delegate Registration</option>
+        <option value="general">General Enquiry</option>
+      </select>
+    </label>
+    <div class="ed-route" data-enquiry-panel="organise"><p>Describe your event, audience and preferred location using the official iCONEX contact form.</p><a class="ixp-button" href="https://iconexglobal.com/contact#contact-form">Open the event enquiry form</a></div>
+    <div class="ed-route" data-enquiry-panel="exhibit"><p>For AI-HSSE 2027 stands and exhibitor opportunities.</p><a class="ixp-button" href="https://aihsse.com/book-a-stand.php">Open the exhibition form</a> <a class="ed-link" href="#quoteDemo">Prepare a stand design brief</a></div>
+    <div class="ed-route" data-enquiry-panel="sponsor"><p>Ask the AI-HSSE 2027 team about sponsorship availability.</p><a class="ixp-button" href="https://aihsse.com/sponsorship-registration.php">Open the official sponsorship form</a></div>
+    <div class="ed-route" data-enquiry-panel="partner"><p>Discuss an industry or strategic partnership with the iCONEX team.</p><a class="ixp-button" href="https://iconexglobal.com/contact#contact-form">Open the iCONEX partnership enquiry</a></div>
+    <div class="ed-route" data-enquiry-panel="delegate"><p>Register as a delegate for AI-HSSE 2027 through the event organiser.</p><a class="ixp-button" href="https://aihsse.com/delegate-registration.php">Open official delegate registration</a></div>
+    <div class="ed-route" data-enquiry-panel="general"><p>Send a general enquiry through the official contact form or email the team directly.</p><a class="ixp-button" href="https://iconexglobal.com/contact#contact-form">Open the official contact form</a> <a class="ed-link" href="mailto:connect@iconex.in">Email iCONEX</a> <a class="ed-link" href="https://wa.me/919654744441">WhatsApp iCONEX</a></div>
   </section>
 </main>
 <details class="ixp-contact-float">

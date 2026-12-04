@@ -7,13 +7,20 @@
   'use strict';
   const FIELDS = ['status','industry','country','year','category'];
   const cmp = (value, requested) => !requested || String(value || '').toLowerCase() === String(requested).toLowerCase();
-  const matches = (event, filters) => FIELDS.every(key => cmp(event[key],filters[key]));
+  const matches = (event, filters) => {
+    if (!FIELDS.every(key => cmp(event[key],filters[key]))) return false;
+    const query = String(filters.q || '').toLowerCase().trim();
+    return !query || query.split(/\s+/).every(part => String(event.search || '').toLowerCase().includes(part));
+  };
   const filterURL = (href, filters) => {
     const url = new URL(href);
     for (const key of FIELDS) {
       if (filters[key]) url.searchParams.set(key, filters[key]);
       else url.searchParams.delete(key);
     }
+    const q = String(filters.q || '').trim();
+    if (q) url.searchParams.set('q', q);
+    else url.searchParams.delete('q');
     return url;
   };
   const ROLE = {
@@ -31,7 +38,7 @@
       const apply=()=>{
         const inputs=Object.fromEntries(new FormData(filters));
         let visible=0;
-        events.forEach(ev=>{const yes=matches(ev.dataset,inputs);ev.hidden=!yes;visible+=Number(yes)});
+        events.forEach(ev=>{const yes=matches({...ev.dataset,search:ev.textContent},inputs);ev.hidden=!yes;visible+=Number(yes)});
         counter.textContent=visible+' of '+events.length+' events';
         empty.hidden=visible>0;
         return inputs;
@@ -44,6 +51,7 @@
           const option=[...field.options].find(x=>requested&&cmp(x.value,requested));
           field.value=option?.value || '';
         }
+        if (filters.elements.namedItem('q')) filters.elements.namedItem('q').value = (params.get('q') || '').slice(0, 100);
         apply();
       };
       const syncURL=()=>{
@@ -51,6 +59,10 @@
         if (url.href!==location.href) history.pushState(history.state,'',url.href);
       };
       filters.addEventListener('change',syncURL);
+      filters.elements.namedItem('q')?.addEventListener('input', () => {
+        const url=filterURL(location.href,apply());
+        if (url.href!==location.href) history.replaceState(history.state,'',url.href);
+      });
       filters.addEventListener('reset',()=>view.requestAnimationFrame(syncURL));
       empty.querySelector('[data-event-clear]')?.addEventListener('click',()=>{
         filters.reset();
